@@ -105,7 +105,7 @@ export function page(ctx, p) {
   const path = p.file === 'index.html' ? '' : p.file;
   /* With no public address set, addresses stay relative to the page. */
   const canonical = siteUrl ? siteUrl + path : `./${path}`;
-  const image = `${siteUrl || ''}assets/og/${p.og || 'home'}.png`;
+  const image = `${siteUrl || ''}assets/og/${p.og || 'home'}.png?v=2`; // Raise v when the pictures are redrawn, so messaging apps fetch them again.
   const base = p.absolute ? new URL(siteUrl || 'http://localhost/').pathname : '';
   const hosts = ads.enabled ? ' ' + ads.allowedHosts.join(' ') : '';
   const count = ctx.counter ? ' ' + new URL(ctx.counter).origin : '';
