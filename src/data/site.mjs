@@ -83,7 +83,7 @@ export const site = {
       completed: true,
     },
     /* Saud confirmed on 26 December 2026 that he has graduated. */
-    { degree: 'MBA', honors: '', school: 'Ashland University', completed: true },
+    { degree: 'Master of Business Administration', honors: '', school: 'Ashland University', completed: true },
   ],
   students: 'middle school, high school and college students',
 

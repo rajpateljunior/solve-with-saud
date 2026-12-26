@@ -1,6 +1,6 @@
 import { site, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
-import { book, mail, faqList, ask, basics, trust, lastWord } from './layout.mjs';
+import { book, mail, faqList, ask, basics, lastWord } from './layout.mjs';
 import { drift, priceSection } from './course.mjs';
 
 const overview = (o) => {
@@ -16,7 +16,6 @@ ${drift(o.symbols)}
 <div class="c-hero-act">
 <p class="price"><strong>${priceLine}</strong><span>One-on-one and online</span></p>
 <p class="actions">${book('hero', o.group)}<a class="link" href="#courses">Find the course</a></p>
-${trust()}
 </div>
 </div>
 </div>

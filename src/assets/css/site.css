@@ -348,6 +348,7 @@ html:not(.js) .switch { display: none; }
 .ask { padding: 20px; background: var(--glass); border-radius: var(--radius); }
 .ask h3 { margin-bottom: 6px; font-size: 1.12rem; }
 .ask p { font-size: 1rem; }
+.ask .link { margin-top: 16px; }
 .mail { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; overflow-wrap: anywhere; }
 .prose .mail { display: inline; min-height: 0; }
 
@@ -381,9 +382,9 @@ html:not(.js) .switch { display: none; }
 }
 
 .cross { margin-top: 32px; }
-.closing { position: relative; overflow: clip; padding-block: clamp(20px, 3vw, 48px) clamp(80px, 11vw, 168px); }
+.closing { position: relative; overflow: clip; padding-block: clamp(20px, 3vw, 48px) clamp(44px, 5vw, 72px); }
 .closing .wrap { position: relative; z-index: 1; }
-.closing-art { position: absolute; right: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); bottom: clamp(28px, 4vw, 64px); width: clamp(240px, 25vw, 360px); }
+.closing-art { position: absolute; right: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter))); top: 50%; translate: 0 -50%; width: clamp(240px, 25vw, 360px); }
 .closing-art svg { width: 100%; }
 .closing-s path { fill: var(--glass-deep); }
 .closing-arrow { position: absolute; inset: 0; }
@@ -418,18 +419,12 @@ html:not(.js) .switch { display: none; }
 .c-hero h1 { font-size: clamp(2.15rem, 1.35rem + 4vw, 4.9rem); max-width: 12.5em; margin-top: 4px; }
 .c-hero-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(36px, 7vw, 120px); margin-top: clamp(18px, 2.4vw, 34px); align-items: start; }
 .c-hero-act { display: grid; gap: 16px; }
-.trust { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; font-size: 1rem; }
-.face, .who-photo { display: block; width: 100%; height: auto; border: 3px solid var(--glass-deep); border-radius: 50%; background: var(--white); }
+
+.who-photo { display: block; width: 100%; height: auto; border: 3px solid var(--glass-deep); border-radius: 50%; background: var(--white); }
 .own { margin-top: 12px; font-weight: 600; }
 .who { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; }
 .talk { display: grid; justify-items: start; }
-.copy { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .address { font-weight: 700; overflow-wrap: anywhere; user-select: all; }
-.copy-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: var(--radius); background: transparent; color: var(--ink); cursor: pointer; }
-.copy-btn[hidden] { display: none; }
-.copy-btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.copy-btn .tick, .copy-btn.done .sheets { display: none; }
-.copy-btn.done .tick { display: inline; }
 a.address { display: inline-flex; align-items: center; min-height: 44px; }
 .c-example { position: relative; z-index: 1; margin-top: calc(-1 * clamp(66px, 7vw, 110px)); }
 .c-example .sheet { border: 2px solid var(--ink); }
@@ -445,7 +440,9 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
 .c-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px clamp(32px, 5vw, 88px); margin-top: clamp(28px, 3vw, 44px); padding-top: 24px; border-top: 1px solid var(--rule); align-items: start; }
 .c-try h3 { color: var(--hot-text); margin-bottom: 6px; }
 .after { margin-top: 30px; }
-.c-topics { padding-block: var(--section) 0; }
+/* The space above belongs to this section alone, so it never doubles up with the one before. */
+.courses:has(+ .c-topics) { padding-bottom: 0; }
+.c-topics { padding-block: clamp(32px, 4vw, 56px) 0; }
 .topics div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 28px; padding-block: 18px; border-top: 1px solid var(--rule); }
 .topics dt { font: 700 1.3rem/1.2 var(--display); letter-spacing: -.005em; }
 .prose p + p, .prose h3 + p { margin-top: 12px; }
@@ -541,7 +538,7 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
   .sheet { margin-inline: -4px; }
   .actions .btn { flex: 1 1 auto; }
   .who { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
-  .closing-art { position: relative; right: auto; bottom: auto; width: 150px; margin: 0 0 24px var(--gutter); }
+  .closing-art { position: relative; right: auto; top: auto; translate: none; width: 150px; margin: 0 0 24px var(--gutter); }
   .closing:has(.closing-art) .kin, .closing:has(.closing-art) .actions { max-width: none; }
   /* A shorter footer: courses beside contact details. */
   .foot { padding-block: 32px calc(28px + env(safe-area-inset-bottom)); }

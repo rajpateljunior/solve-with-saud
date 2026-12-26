@@ -28,18 +28,13 @@ export const basics = {
   change: ['How do I cancel or change an appointment?', `${site.cancellation} Open the appointment details Square gives you when you book, and use the options there.`],
 };
 
-/* Saud's photo. Small beside the credentials, larger where the page introduces him. */
+/* Saud's photo, where the page introduces him. */
 export const photo = (cls, size) =>
-  `<img class="${cls}" src="assets/img/saud-400.webp" width="${size}" height="${size}" alt="Saud, smiling, in a white button-up shirt"${cls === 'face' ? '' : ' loading="lazy"'}>`;
-
-export const trust = () => `<div class="trust">${photo('face', 64)}<p>${site.experience}. B.S. in Chemistry, <em>summa cum laude</em>.</p></div>`;
+  `<img class="${cls}" src="assets/img/saud-400.webp" width="${size}" height="${size}" alt="Saud, smiling, in a white button-up shirt" loading="lazy">`;
 
 /* The free call is arranged by email. The address is always written out, for anyone without an email app set up. */
 export const callLink = (placement, label = 'Email me to request a free call', cls = 'link') => `<a class="${cls}" href="mailto:${site.email}?subject=Free%2010-minute%20call" data-call="${placement}">${label}</a>`;
-/* site.js shows the button, and swaps its two sheets for a tick once the address is copied. Without JavaScript the address still works. */
-const copyIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g class="sheets"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></g><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const copyable = () => `<p class="copy">${callLink('price', site.email, 'address')}<button type="button" class="copy-btn" data-copy="${site.email}" aria-label="Copy email address" title="Copy email address" hidden>${copyIcon}</button><span class="sr" role="status"></span></p>`;
-export const talkFirst = () => `<div class="talk"><p>Want to talk first? Email me and we’ll set a time for a free 10-minute call.</p>${copyable()}</div>`;
+export const talkFirst = () => `<div class="talk"><p>Want to talk first? Email me and we’ll set a time for a free 10-minute call.</p>${callLink('price', site.email, 'address')}</div>`;
 
 /* Shown only once there are real quotes in src/data/site.mjs. */
 export const reviews = (list) => list.length ? `<section class="reviews${list.length === 1 ? ' one' : ''}" aria-labelledby="reviews-t">
@@ -174,7 +169,7 @@ ${p.body}
 <div class="foot-grid">
 <div class="foot-about">
 <p class="foot-name"><img src="${base}assets/img/logo-light.svg" width="934" height="164" alt="${site.name}" loading="lazy"></p>
-<p>${site.service}. Private, <span class="nb">one-on-one</span> sessions for ${site.students}.</p>
+<p>${site.service}.<br>Private, <span class="nb">one-on-one</span> sessions for ${site.students}.</p>
 </div>
 <nav aria-label="Courses"><h2>Courses</h2><ul><li><a href="math.html">Math</a></li><li><a href="science.html">Science</a></li></ul></nav>
 <div><h2>Get in touch</h2><ul><li>${book('footer', 'general', 'Book with Saud', 'foot-book')}</li><li>${mail()}</li></ul></div>

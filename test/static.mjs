@@ -105,15 +105,16 @@ for (const dir of [plain, out]) {
       ok(text.includes('up to 24 hours before the session'), `${at}: cancellation terms`);
       ok(text.includes('within 24 hours') && text.includes('free 10-minute call'), `${at}: reply time and free call`);
       if (f === 'index.html') ok(/assets\/img\/saud-\d+\.webp/.test(h) && !h.includes('class="trust"') && text.includes('Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I graduated summa cum laude with a degree in Chemistry from Virginia Commonwealth University.') && text.includes('One-on-one online math and science tutoring'), `${at}: photo and credentials under Meet Saud only`);
-      else ok(h.includes('assets/img/saud-400.webp') && text.includes('10+ years of tutoring experience'), `${at}: photo and credentials`);
+      else ok(h.includes('class="who-photo"') && !h.includes('class="trust"') && text.includes('10+ years of tutoring experience'), `${at}: photo and credentials once, by the price`);
     }
     /* Trust: nothing unfinished shown as finished, no "founder" introduction, no review without permission */
-    { const mba = site.degrees.find((d) => d.school === 'Ashland University'); ok(mba.completed || !/\bMBA\b(?! student)|Master of Business Administration/.test(h), `${at}: the MBA is not shown as finished until it is`); ok(!/in progress/i.test(text), `${at}: no "in progress" wording`); }
+    ok(!/\bMBA\b|in progress/i.test(h), `${at}: the degree is spelled out`);
     ok(!/founder of|the founder/i.test(text), `${at}: no founder wording`);
     for (const q of h.matchAll(/<blockquote><p>“(.*?)”<\/p>/g)) ok(site.reviews.some((r) => r.quote === q[1]), `${at}: only approved reviews are shown`);
     ok(!('reviewsAwaitingPermission' in site), `${at}: no unapproved review in the public source`);
     ok(!/\[My child\]|\[[A-Z][^\]<]*\] said/.test(text), `${at}: no editing brackets`);
-    if (/class="(big-)?price"/.test(h) && f !== '404.html') ok(/weekday evenings, 8–11 p\.m\., and weekend mornings, 9 a\.m\.–noon, Eastern Time\. Square shows the exact openings\./.test(text), `${at}: general hours near the price`);
+    ok((text.match(/weekday evenings, 8–11 p\.m\., and weekend mornings, 9 a\.m\.–noon, Eastern Time\. Square shows the exact openings\./g) || []).length === (f === 'index.html' ? 1 : 0), `${at}: hours on the homepage only`);
+    ok(!/handles payment\. You can cancel|One student, one tutor\. The price|copy-btn/.test(h), `${at}: removed notes and copy button stay off`);
     ok([...h.matchAll(/<svg[^>]*role="img"[^>]*>/g)].every((m) => /aria-label="[^"]{12,}"/.test(m[0])) && !/<svg[^>]*role="img"[^>]*>(?!<g aria-hidden="true">)/.test(h), `${at}: drawings have one label and hide their inner words`);
     ok(!/class="drift"(?! aria-hidden="true")/.test(h), `${at}: decorative symbols are hidden from screen readers`);
     if (!['index.html', '404.html'].includes(f)) ok(og === `assets/og/${f.replace('.html', '')}.png` && !h.includes('Two curves crossing'), `${at}: its own share image and description`);
@@ -133,7 +134,7 @@ for (const c of courses) {
   const h = readFileSync(join(plain, `${c.id}.html`), 'utf8');
   ok(h.includes(`<h1>Online ${c.name} Tutoring with Saud</h1>`), `${c.id}: heading`);
   ok(h.includes(`<title>Online ${c.name} Tutoring with Saud`), `${c.id}: title`);
-  for (const s of ['10+ years', 'Bachelor of Science in Chemistry', 'summa cum laude', 'Virginia Commonwealth University', 'MBA', 'Ashland University']) ok(h.includes(s), `${c.id}: ${s}`);
+  for (const s of ['10+ years', 'Bachelor of Science in Chemistry', 'summa cum laude', 'Virginia Commonwealth University', 'Master of Business Administration', 'Ashland University']) ok(h.includes(s), `${c.id}: ${s}`);
   ok(c.topicNotes.length >= 3 && c.faq.length >= 3 && c.example.steps.length >= 3, `${c.id}: enough content`);
 }
 const combos = courses.flatMap((c) => goals.map((g) => c.goals[g.id]));

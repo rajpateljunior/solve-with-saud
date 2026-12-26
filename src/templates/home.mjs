@@ -158,10 +158,8 @@ ${reviews(site.reviews)}
 <div class="session-price">
 ${kinetic('session-t', 'What a session is like, and what it costs')}
 <p class="big-price"><strong>$${site.rate}</strong> <span>for ${site.minutes} minutes</span></p>
-<p>One student, one tutor. The price is the same in all ten courses.</p>
 <p>${book('session')}</p>
 <p class="hours">${site.hours} Square shows the exact openings.</p>
-<p class="small">The button opens Square, which also handles payment. ${site.cancellation}</p>
 ${talkFirst()}
 </div>
 <ol class="path">

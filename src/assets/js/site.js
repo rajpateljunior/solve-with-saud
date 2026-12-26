@@ -130,28 +130,6 @@
   doc.addEventListener('click', onBook);
   doc.addEventListener('auxclick', onBook);
 
-  /* ---------- Copy the email address ---------- */
-
-  all('[data-copy]').forEach(function (b) {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-    var said = one('[role="status"]', b.parentNode), timer = 0;
-    b.hidden = false;
-    function tell(copied, words) {
-      b.classList.toggle('done', copied);
-      said.textContent = words;
-      clearTimeout(timer);
-      timer = setTimeout(function () { b.classList.remove('done'); said.textContent = ''; }, 4000);
-    }
-    b.addEventListener('click', function () {
-      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(
-        function () { tell(true, 'Email address copied.'); },
-        function () {
-          getSelection().selectAllChildren(one('.address', b.parentNode));
-          tell(false, 'Copying was blocked. The address is selected.');
-        });
-    });
-  });
-
   /* ---------- Header height, so links to a section never land underneath it ---------- */
 
   var header = one('.top');

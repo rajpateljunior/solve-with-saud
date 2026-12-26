@@ -1,7 +1,7 @@
 import { site, goals, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
 import { figures } from '../figures.mjs';
-import { book, credentials, faqList, equation, ask, kinetic, basics, photo, trust, talkFirst, reviews } from './layout.mjs';
+import { book, credentials, faqList, equation, ask, kinetic, basics, photo, talkFirst, reviews } from './layout.mjs';
 
 export const courseNav = (current) =>
   `<ol class="chips">${courses
@@ -24,8 +24,6 @@ export const priceSection = (service) => `<section class="c-price" id="session" 
 ${kinetic('price-t', 'One tutor, one student, one price')}
 <p class="big-price"><strong>$${site.rate}</strong> <span>for ${site.minutes} minutes</span></p>
 <p>${book('price', service)}</p>
-<p class="hours">${site.hours} Square shows the exact openings.</p>
-<p class="small">Square also handles payment. ${site.cancellation}</p>
 ${talkFirst()}
 </div>
 <div id="about"><div class="who">${photo('who-photo', 112)}<div><h3>Who you or your student will work with</h3><p>I’m Saud, and I teach every session myself. I work with ${site.students}, on ${site.platform}.</p></div></div>${credentials()}</div>
@@ -46,7 +44,6 @@ ${drift(symbols[c.id])}
 <div class="c-hero-act">
 <p class="price"><strong>${priceLine}</strong><span>One-on-one and online</span></p>
 <p class="actions">${book('hero', c.group)}<a class="link" href="#example">See an example</a></p>
-${trust()}
 </div>
 </div>
 </div>

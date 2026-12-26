@@ -425,19 +425,12 @@ section('Links to a section stop just below the header', async () => {
     await s.ctx.close();
   }
 });
-section('Email address can be copied, and intro-call links are counted as interest', async () => {
-  const s = await open({ width: 390, height: 844 }); await s.ctx.grantPermissions(['clipboard-read', 'clipboard-write']); await s.go('index');
-  same(await s.page.locator('.copy-btn:visible').count(), 1, 'one copy button, by the price');
-  for (const i of [0]) { await s.page.evaluate(() => navigator.clipboard.writeText('')); await s.page.locator('.copy-btn').nth(i).focus(); await s.page.keyboard.press('Enter'); await s.page.waitForTimeout(100);
-    same([await s.page.evaluate(() => navigator.clipboard.readText()), await s.page.locator('.copy [role=status]').nth(i).textContent()], ['solvewithsaud@gmail.com', 'Email address copied.'], 'copy button: copies and says so');
-    ok(await s.page.locator('.copy-btn.done .tick').isVisible() && !(await s.page.locator('.copy-btn .sheets').isVisible()), 'copy button: shows a tick'); }
-  { const b = await s.page.locator('.copy-btn').boundingBox(); same([b.width, b.height, await s.page.getAttribute('.copy-btn', 'aria-label')], [44, 44, 'Copy email address'], 'copy button: small, square and named'); }
-  await s.page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('no')); }); await s.page.locator('.copy-btn').first().click(); await s.page.waitForTimeout(100);
-  same(await s.page.evaluate(() => String(getSelection())), 'solvewithsaud@gmail.com', 'copying blocked: the address is selected instead');
+section('Free-call links are counted as interest', async () => {
+  const s = await open({ width: 390, height: 844 }); await s.go('index');
   await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); s.log.events.length = 0;
   for (const place of ['hero', 'price', 'questions']) await s.page.click(`[data-call=${place}]`);
   same(s.log.events, ['hero', 'price', 'questions'].map((placement) => ({ type: 'intro_call_click', detail: { page: 'home', placement } })), 'one small event each'); await s.ctx.close();
-  const n = await open({ js: false }); await n.go('index'); same([await n.page.locator('.copy-btn:visible').count(), await n.page.locator('.address:visible').count()], [0, 2], 'no JavaScript: address shown, no dead button'); await n.ctx.close();
+  const n = await open({ js: false }); await n.go('index'); same(await n.page.locator('.address:visible').count(), 2, 'no JavaScript: address shown'); await n.ctx.close();
 });
 section('What a screen reader is given', async () => {
   const s = await open({ width: 1440, motion: 'no-preference' }); const cdp = await s.ctx.newCDPSession(s.page);
@@ -556,7 +549,9 @@ section('The logo at the end of the homepage draws itself where it can be seen',
     ok(await s.page.evaluate(() => {
       const a = document.querySelector('.closing-art').getBoundingClientRect(), hit = (t) => t.right > a.left && t.left < a.right && t.bottom > a.top && t.top < a.bottom;
       return a.width >= 140 && a.left >= 0 && a.right <= innerWidth && ![...document.querySelectorAll('.closing .word, .closing .actions > *')].some((e) => hit(e.getBoundingClientRect()));
-    }), `${width}: in view and clear of the words`); await s.ctx.close();
+    }), `${width}: in view and clear of the words`);
+    if (width > 760) ok(await s.page.evaluate(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(), a = r('.closing-art'), top = r('.closing h2').top, end = r('.closing .btn').bottom; return Math.abs((a.top + a.bottom) / 2 - (top + end) / 2) < 24; }), `${width}: level with the words`);
+    await s.ctx.close();
   }
 });
 section('Reviews take turns', async () => {
