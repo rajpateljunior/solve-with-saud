@@ -25,7 +25,8 @@ const plain = mkdtempSync(join(tmpdir(), 'saud-plain-'));
 build({ out: plain, siteUrl: '' });
 
 for (const dir of [plain, out]) {
-  const files = readdirSync(dir).filter((f) => f.endsWith('.html'));
+  /* Google's ownership file (googleXXXX.html) is not a page. Search Console needs it to stay. */
+  const files = readdirSync(dir).filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f));
   same(files.length, 15, `${dir}: 15 pages`);
   const seen = { title: new Set(), desc: new Set() };
   for (const f of files) {

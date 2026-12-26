@@ -44,7 +44,6 @@ export const site = {
   */
   reviews: [
     { quote: 'My child said she learned a lot more in your one session than she learned at school in the entire semester.', by: 'Parent of a Chemistry student, after the first session', course: 'chemistry' },
-    { quote: '95 on my final exam, probably a B for the course', by: 'Biology student', course: 'biology' },
     { quote: 'We’re gonna book you again next week! … I want to keep this up.', by: 'Parent of a math student, after a session' },
     { quote: '100 on the quiz! … Makes sense thank you!', by: 'Biology student', course: 'biology' },
     { quote: 'I really like the idea of the same tutor helping him throughout.', by: 'Parent, on keeping one tutor across subjects' },
