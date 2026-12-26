@@ -11,7 +11,6 @@ const BOOK = 'https://book.squareup.com/appointments/h3gwu561r6chbb/location/LV4
 /* Written out here as well as in site.mjs, so a slip in one is caught by the other. */
 const SERVICE = { general: BOOK, math: `${BOOK}/FJ2B6OEFNVZFHJMEDA7ST7KI`, science: `${BOOK}/KGHPFRTDSWJO7LXELK5K5564` };
 const SCIENCE = ['chemistry', 'biology', 'physics', 'science'];
-const POLICIES = ['https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'https://www.goatcounter.com/help/privacy', 'https://policies.google.com/privacy', 'https://squareup.com/us/en/legal/general/privacy-no-account', 'https://www.figma.com/legal/privacy/'];
 const ORDER = ['Pre-Algebra', 'Algebra I', 'Geometry', 'Algebra II', 'Trigonometry', 'Precalculus', 'Calculus I', 'Chemistry', 'Biology', 'Physics'];
 const FILES = ['pre-algebra', 'algebra-1', 'geometry', 'algebra-2', 'trigonometry', 'precalculus', 'calculus-1', 'chemistry', 'biology', 'physics'];
 let pass = 0; const fails = [];
@@ -63,7 +62,7 @@ for (const dir of [plain, out]) {
     for (const l of links) {
       const href = /href="(.*?)"/.exec(l)[1];
       if (href.startsWith('https://book.')) continue;
-      if (href.startsWith('https:')) { ok(f === 'privacy.html' && POLICIES.includes(href) && l.includes('noreferrer'), `${at}: outside link ${href}`); continue; }
+      if (href.startsWith('https:')) { ok(false, `${at}: outside link ${href}`); continue; }
       if (href.startsWith('mailto:')) { ok(['mailto:solvewithsaud@gmail.com', 'mailto:solvewithsaud@gmail.com?subject=Free%2010-minute%20call'].includes(href), `${at}: exact email address`); continue; }
       const [p, hash] = href.replace(/^\/(saud-tutoring\/)?/, '').split('#');
       const target = p ? join(dir, p) : join(dir, f);
@@ -72,7 +71,6 @@ for (const dir of [plain, out]) {
     }
     for (const m of h.matchAll(/(?:src|href)="([^"#?]*assets\/[^"?]+)/g)) ok(existsSync(join(dir, m[1].replace(/^\/(saud-tutoring\/)?/, ''))), `${at}: ${m[1]} exists`);
     ok(!/src="(https?:)?\/\/|<link[^>]*href="(https?:)?\/\/(?!example\.org)/.test(h), `${at}: no outside resources`);
-    if (f === 'privacy.html') same(POLICIES.filter((p) => !h.includes(`href="${p}"`)), [], `${at}: links to every service’s own policy`);
     ok(!/figma\.com\/(file|board|design)|meet\.google\.com/.test(h), `${at}: no private whiteboard or meeting address`);
     ok(!/<form|<input|<iframe|style="/.test(h), `${at}: no forms, frames or inline styles`);
     { const policy = /Content-Security-Policy" content="([^"]*)"/.exec(h)[1], counter = site.goatcounter && `https://${site.goatcounter}.goatcounter.com`;
@@ -161,7 +159,7 @@ const counted = mkdtempSync(join(tmpdir(), 'saud-count-'));
 build({ out: counted, siteUrl: base, goatcounter: 'example-code' });
 { const h = readFileSync(join(counted, 'index.html'), 'utf8'), pr = readFileSync(join(counted, 'privacy.html'), 'utf8');
   ok(h.includes("connect-src https://example-code.goatcounter.com") && h.includes('assets/js/count.js'), 'counting: allowed address');
-  ok(pr.includes('GoatCounter') && !pr.includes('Nothing listens') && !pr.includes('outside analytics'), 'counting: privacy page says so'); }
+  ok(pr.includes('IP address, browser type and the pages you view'), 'counting: privacy page covers it'); }
 ok(!/purchase|conversion/i.test(js), 'script: no purchase events');
 for (const bad of ['https://a.com/?utm_source=x', 'https://a.com/#x', 'ftp://a.com']) { let threw = false; try { cleanUrl(bad); } catch { threw = true; } ok(threw, `build refuses public address ${bad}`); }
 same((readFileSync(join(out, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length, 14, 'sitemap: 14 pages');
@@ -198,11 +196,9 @@ const all = JSON.stringify(courses) + readFileSync(join(plain, 'index.html'), 'u
 for (const [bad, why] of [[/Why does dividing by a fraction/, 'dividing by a fraction needs its condition'], [/the number in front of x/, 'slope is m in y = mx + b'], [/own proof that it worked/, 'one number is not proof of an inverse'], [/radian as a distance/, 'a radian is arc length over radius'], [/gene as it becomes a protein/, 'a gene does not become a protein'], [/physics that uses algebra/, 'say algebra-based physics'], [/A costs 25 \+ 10/, 'show the substitution']]) ok(!bad.test(all), `wording: ${why}`);
 { const g = readFileSync(join(plain, 'geometry.html'), 'utf8'); same((g.match(/online session/gi) || []).length, 1, 'geometry: one question about online sessions'); }
 { const faqs = readdirSync(plain).filter((f) => f.endsWith('.html')).reduce((n, f) => n + (readFileSync(join(plain, f), 'utf8').split('class="faq"')[1]?.match(/<details>/g) || []).length, 0); same(faqs, 65, 'FAQ: 65 questions in all'); }
-{ const p = readFileSync(join(plain, 'privacy.html'), 'utf8').replace(/<[^>]+>/g, ''); for (const w of ['Gmail', 'Google Meet', 'Figma', 'GoatCounter', 'GitHub', 'Global Privacy Control', 'parent or guardian', 'under 13', 'ask me to delete it', 'stops passing those codes along and doesn’t count the visit.']) ok(p.includes(w), `privacy: covers ${w}`); ok(!/\b(comply|compliant|COPPA|GDPR|secure|never share)\b/i.test(p), 'privacy: no compliance or security claims'); }
-const waiting = Object.entries(site.privacyFacts).filter(([, v]) => !v).map(([k]) => k);
+{ const p = readFileSync(join(plain, 'privacy.html'), 'utf8').replace(/<[^>]+>/g, ''); for (const w of ['Last updated', 'contact details and schoolwork', 'IP address', 'service providers', 'parent or guardian', 'under 18', 'see, correct or delete']) ok(p.includes(w), `privacy: covers ${w}`); ok(!/\b(comply|compliant|COPPA|GDPR|secure|never)\b/i.test(p), 'privacy: no compliance, security or "never" claims'); }
 
 let total = 0; const walk = (d) => readdirSync(d).forEach((f) => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : (total += statSync(p).size); }); walk(plain);
 console.log(`Static checks: ${pass} passed, ${fails.length} failed. The site is ${Math.round(total / 1024)} KB.`);
-if (waiting.length) console.log(`  WAITING FOR SAUD: privacy facts not on the page yet: ${waiting.join(', ')} (src/data/site.mjs)`);
 fails.forEach((f) => console.log('  FAIL ' + f));
 process.exitCode = fails.length ? 1 : 0;

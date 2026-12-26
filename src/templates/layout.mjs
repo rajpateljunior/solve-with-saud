@@ -176,7 +176,7 @@ ${p.body}
 </div>
 <div class="foot-privacy">
 <h2><a href="privacy.html">Your privacy</a></h2>
-<p>This site has no accounts, forms, cookies or advertising trackers. ${ctx.counter ? 'Visits are counted without cookies. ' : ''}Square handles booking and payment on its own site, under its own privacy policy.</p>
+<p>Square handles booking and payment on its own site.</p>
 </div>
 </div>
 </footer>

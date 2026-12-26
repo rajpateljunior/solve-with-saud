@@ -49,26 +49,13 @@ export const site = {
     { quote: 'I really like the idea of the same tutor helping him throughout.', by: 'Parent, on keeping one tutor across subjects' },
   ],
 
-  /*
-    Facts for the privacy page that only Saud can confirm. Each is left off the page while it is empty.
-    Write one or two plain sentences that are true today. "npm run check" lists the ones still missing.
-  */
+  /* The date on the privacy page. Change it whenever that page's wording changes. */
   privacyUpdated: 'December 26, 2026',
-  privacyFacts: {
-    /* How long emails, homework and session notes are kept, and when they are deleted. */
-    retention: '',
-    /* Any AI assistant or other service that reads emails or homework to help prepare a session. */
-    tools: '',
-    /* Whether each family gets their own whiteboard, and when a board is cleared. */
-    whiteboard: '',
-    /* Whether sessions are ever recorded or transcribed. */
-    recording: '',
-  },
 
   /*
     Visitor counting with GoatCounter (no cookies). Enter the code chosen at goatcounter.com:
     'solvewithsaud' for solvewithsaud.goatcounter.com. While this is empty nothing is counted or sent.
-    The privacy page rewrites itself to match.
+    The privacy page covers this as basic technical information.
   */
   goatcounter: 'saudshaikh',
   degrees: [

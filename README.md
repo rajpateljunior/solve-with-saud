@@ -24,7 +24,7 @@ Then open http://localhost:4540. Only your computer can see it.
 | --- | --- |
 | Name, email, price, session length, credentials, Square addresses (general, math, science), cancellation terms, reply time | `src/data/site.mjs` |
 | Reviews | `reviews` in `src/data/site.mjs`. The section is hidden until there is one. Use real quotes, with permission. Never put a quote here without it: this repository is public. |
-| Privacy facts only Saud can confirm, and the page's date | `privacyFacts` and `privacyUpdated` in `src/data/site.mjs`. A fact stays off the page while it is empty. |
+| The date on the privacy page | `privacyUpdated` in `src/data/site.mjs` |
 | Visitor counting | `goatcounter` in `src/data/site.mjs`. See `docs/CAMPAIGNS.md` on Saud's Mac. |
 | How online sessions work, the closing line, the photo and credentials line | `src/templates/layout.mjs` |
 | Anything about a course: opening, example, topics, FAQ, the four suggestions | `src/data/courses.mjs` |
