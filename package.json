@@ -1,0 +1,18 @@
+{
+  "name": "saud-tutoring-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static website for Online Math & Science Tutoring with Saud",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "node test/static.mjs",
+    "test": "node test/static.mjs && node test/browser.mjs",
+    "webkit": "node test/webkit.mjs",
+    "og": "node scripts/make-og.mjs"
+  },
+  "devDependencies": { "axe-core": "^4.10.0",
+    "playwright-core": "^1.50.0" }
+}
