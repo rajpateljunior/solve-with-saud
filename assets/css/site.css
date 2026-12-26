@@ -271,15 +271,7 @@ html:not(.js) .switch { display: none; }
 .about-copy h2 { margin-bottom: 26px; }
 .about-copy > p { font-size: 1.2rem; line-height: 1.55; }
 .moves { margin-top: 40px; }
-.moves li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 6px 28px; padding-block: 20px; border-top: 1px solid var(--rule); }
-.markup { background: var(--glass); padding: clamp(26px, 3vw, 44px) clamp(18px, 2.6vw, 40px); border-radius: var(--radius); }
-.markup { --eq: min(clamp(1.02rem, .7rem + 1.25vw, 1.45rem), 5.6vw); }
-.markup .eq { font-size: var(--eq); font-weight: 600; white-space: nowrap; }
-.ringed { position: relative; display: inline-block; }
-.ink-ring { position: absolute; left: -11%; top: -28%; width: 124%; height: 156%; overflow: visible; }
-.note { display: flex; align-items: flex-end; gap: 8px; margin: 12px 0 24px clamp(0px, 100% - 10.5rem, var(--eq) * 7.2); color: var(--hot-text); font: 700 1.25rem/1.1 var(--display); }
-.ink-arrow { flex: none; width: 46px; }
-.markup figcaption { border-top: 1px solid var(--glass-deep); padding-top: 14px; }
+.moves li { display: grid; grid-template-columns: min(11rem, 38%) minmax(0, 1fr); gap: 6px 28px; padding-block: 20px; border-top: 1px solid var(--rule); }
 .creds { margin-top: 30px; }
 .creds div { padding-block: 13px; border-top: 1px solid var(--rule); }
 .creds dt { color: var(--ink-soft); font-size: 1rem; }
@@ -359,10 +351,23 @@ html:not(.js) .switch { display: none; }
 .reviews blockquote { margin: 0; }
 .reviews blockquote p { font-size: 1.15rem; }
 .reviews figcaption { margin-top: 12px; color: var(--ink-soft); font: 600 1.05rem var(--display); }
-/* A single review is set large. */
-.reviews.one li { padding-top: 28px; }
-.reviews.one blockquote p { max-width: 24em; font: 700 clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem)/1.25 var(--display); text-indent: -.42em; padding-left: .42em; }
-.reviews.one figcaption { margin-top: 18px; }
+/* One review, or a set that takes turns, is large. Without JavaScript, or with less motion, a set stays a plain list. */
+:is(.reviews.one, .reviews.turning) li { padding-top: 28px; }
+:is(.reviews.one, .reviews.turning) blockquote p { max-width: 24em; font: 700 clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem)/1.25 var(--display); text-indent: -.42em; padding-left: .42em; }
+:is(.reviews.one, .reviews.turning) figcaption { margin-top: 18px; }
+/* Every review shares one space as tall as the longest, so nothing below moves. */
+.reviews.turning ul { grid-template-columns: minmax(0, 1fr); overflow: clip; border-top: 3px solid var(--glass-deep); }
+.reviews.turning li { grid-area: 1 / 1; border: 0; opacity: 0; visibility: hidden; transform: translateX(48px); transition: opacity .35s var(--ease), transform .5s var(--ease), visibility 0s .5s; }
+.reviews.turning li.gone { transform: translateX(-48px); }
+.reviews.turning li.now { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .2s var(--ease), transform .6s .2s var(--ease), visibility 0s; }
+.turns { display: flex; align-items: center; margin: 20px 0 0 -12px; }
+.turns button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.turns button span { display: block; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 6px; transition: width .3s var(--ease), background-color .3s var(--ease); }
+.turns button[aria-current="true"] span { width: 28px; background: var(--ink); }
+.turns .pause { margin-left: 8px; }
+.turns .pause svg { width: 22px; height: 22px; fill: currentColor; }
+.turns .pause .play, .turns .pause.off .bars { display: none; }
+.turns .pause.off .play { display: inline; }
 .c-goals + .reviews { padding-top: var(--section); }
 
 .cross { margin-top: 32px; }
@@ -373,6 +378,7 @@ html:not(.js) .switch { display: none; }
 .closing-s path { fill: var(--glass-deep); }
 .closing-arrow { position: absolute; inset: 0; }
 .closing-arrow path { fill: #D76B2B; }
+.closing:has(.closing-art) .kin, .closing:has(.closing-art) .actions { max-width: calc(100% - clamp(240px, 25vw, 360px) - 24px); }
 .closing h2 { max-width: 13em; margin-bottom: 28px; font-size: clamp(2.1rem, 1.4rem + 3.2vw, 4.2rem); }
 
 /* ---------- Footer ---------- */
@@ -476,7 +482,9 @@ html:not(.js) .switch { display: none; }
   .step { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .step h4 { grid-column: 1 / -1; }
   .about-grid, .session-grid { grid-template-columns: minmax(0, 1fr); }
-  .closing-art, .drift { display: none; }
+  .drift { display: none; }
+  .closing-art { width: 22vw; }
+  .closing:has(.closing-art) .kin, .closing:has(.closing-art) .actions { max-width: calc(100% - 26vw); }
   .teach-head { grid-template-columns: minmax(0, 1fr); }
   .js.scrolly .lesson.lesson.current { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); }
   .scrolly .steps { align-self: start; }
@@ -518,6 +526,8 @@ html:not(.js) .switch { display: none; }
   .sheet { margin-inline: -4px; }
   .actions .btn { flex: 1 1 auto; }
   .who { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
+  .closing-art { position: relative; right: auto; bottom: auto; width: 150px; margin: 0 0 24px var(--gutter); }
+  .closing:has(.closing-art) .kin, .closing:has(.closing-art) .actions { max-width: none; }
   /* A shorter footer: courses beside contact details. */
   .foot { padding-block: 32px calc(28px + env(safe-area-inset-bottom)); }
   .foot-grid { grid-template-columns: auto minmax(0, 1fr); gap: 18px 32px; }
@@ -541,7 +551,8 @@ html:not(.js) .switch { display: none; }
 .motion [data-words]:not(.seen) .word { opacity: 0; transform: translateY(.35em); }
 .motion [data-wipe] { clip-path: inset(-10% -10% -10% -10%); transition: clip-path .7s var(--ease); }
 .motion [data-wipe]:not(.seen) { clip-path: inset(-10% 110% -10% -10%); }
-.motion .note[data-wipe] { transition-delay: .35s; }
+/* The logo's arrow climbs slowly enough to be watched. */
+.motion .closing-arrow { transition-duration: 1.7s; transition-timing-function: cubic-bezier(.45, 0, .3, 1); }
 .motion [data-sc-parallax] { will-change: transform; }
 html:not(.motion) [data-sc-parallax] { transform: none !important; }
 html:not(.motion) [data-sc-act] { height: auto !important; }
