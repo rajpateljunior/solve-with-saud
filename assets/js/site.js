@@ -118,15 +118,46 @@
   }
   all('a[href]').forEach(carry);
 
-  /* ---------- Booking clicks ---------- */
+  /* ---------- Booking and intro-call clicks: these show interest, not a booking or a sent email ---------- */
 
   function onBook(e) {
     if (e.type === 'auxclick' && e.button !== 1) return;
     var link = e.target.closest && e.target.closest('a[data-book]');
     if (link) announce('booking_click', { page: pageId, placement: link.getAttribute('data-book') });
+    var call = e.target.closest && e.target.closest('a[data-call]');
+    if (call) announce('intro_call_click', { page: pageId, placement: call.getAttribute('data-call') });
   }
   doc.addEventListener('click', onBook);
   doc.addEventListener('auxclick', onBook);
+
+  /* ---------- Copy the email address ---------- */
+
+  all('[data-copy]').forEach(function (b) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+    var said = one('[role="status"]', b.parentNode), label = b.textContent, timer = 0;
+    b.hidden = false;
+    function tell(face, words) {
+      b.textContent = face;
+      said.textContent = words;
+      clearTimeout(timer);
+      timer = setTimeout(function () { b.textContent = label; said.textContent = ''; }, 4000);
+    }
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(
+        function () { tell('Copied', 'Email address copied.'); },
+        function () {
+          getSelection().selectAllChildren(one('.address', b.parentNode));
+          tell('Selected', 'Copying was blocked. The address is selected.');
+        });
+    });
+  });
+
+  /* ---------- Header height, so links to a section never land underneath it ---------- */
+
+  var header = one('.top');
+  if (header && window.ResizeObserver) {
+    new ResizeObserver(function () { doc.documentElement.style.setProperty('--header', header.offsetHeight + 'px'); }).observe(header);
+  }
 
   /* ---------- Menu ---------- */
 
@@ -147,12 +178,14 @@
 
   var rootClass = doc.documentElement.classList;
   var lessons = {};
-  function scrolly() { return rootClass.contains('scrolly'); }
+  /* With motion allowed, one step shows at a time beside a moving drawing. Otherwise the steps stack up.
+     Only the buttons change the step. */
+  function staged() { return rootClass.contains('staged'); }
 
   all('[data-lesson]').forEach(function (lesson) {
-    var steps = all('.step', lesson);
+    var steps = all('.step', lesson), id = lesson.getAttribute('data-lesson');
     var next = one('[data-next]', lesson), reset = one('[data-reset]', lesson);
-    var count = one('[data-count]', lesson), say = one('[data-say]', lesson);
+    var count = one('[data-count]', lesson), say = one('[data-say]', lesson), picture = one('.stage', lesson);
     var shown = 1;
     function draw(fresh) {
       steps.forEach(function (s, i) {
@@ -161,30 +194,13 @@
         s.classList.toggle('fresh', fresh && i === shown - 1);
       });
       count.textContent = 'Step ' + shown + ' of ' + steps.length;
-      var done = shown === steps.length;
-      next.hidden = done;
+      picture.setAttribute('aria-label', steps[shown - 1].getAttribute('data-label'));
+      next.hidden = shown === steps.length;
       reset.hidden = shown === 1;
+      moveStage(id, shown - 1, !fresh);
     }
-    /* Scrolling and the buttons share one position, so either can take over from the other. */
-    lessons[lesson.getAttribute('data-lesson')] = {
-      show: function (n) {
-        if (n === shown) return;
-        shown = n;
-        if (n < steps.length) all('details', lesson).forEach(function (d) { d.open = false; });
-        var held = doc.activeElement;
-        draw(false);
-        if (held === next && next.hidden) reset.focus({ preventScroll: true });
-        if (held === reset && reset.hidden) next.focus({ preventScroll: true });
-      }
-    };
+    lessons[id] = { redraw: function () { draw(false); } };
     next.addEventListener('click', function () {
-      if (scrolly()) {
-        var to = stepAfter(shown, steps.length);
-        scrollToStep(to);
-        say.textContent = 'Step ' + to + '. ' + one('h4', steps[to - 1]).textContent + '. ' +
-          (one('.try-q', steps[to - 1]) || one('.step-text p', steps[to - 1])).textContent;
-        return;
-      }
       shown = Math.min(shown + 1, steps.length);
       draw(true);
       var s = steps[shown - 1];
@@ -195,15 +211,13 @@
       (next.hidden ? reset : next).scrollIntoView({ block: 'nearest' });
     });
     reset.addEventListener('click', function () {
-      if (scrolly()) { scrollToStep(1); say.textContent = 'Back to step 1.'; return; }
       shown = 1;
       all('details', lesson).forEach(function (d) { d.open = false; });
-      draw(false);
+      draw(true);
       say.textContent = 'Back to step 1. ' + one('h4', steps[0]).textContent + '.';
       next.focus({ preventScroll: true });
-      lesson.scrollIntoView({ block: 'start' });
+      if (lesson.getBoundingClientRect().top < 0) lesson.scrollIntoView({ block: 'start' });
     });
-    draw(false);
   });
 
   var showButtons = all('[data-show]');
@@ -212,7 +226,7 @@
     showButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-show') === id)); });
   }
   showButtons.forEach(function (b) {
-    b.addEventListener('click', function () { showLesson(b.getAttribute('data-show')); if (scrolly()) { setHeight(b.getAttribute('data-show')); paint(true); } });
+    b.addEventListener('click', function () { showLesson(b.getAttribute('data-show')); });
   });
   if (showButtons.length) showLesson('math');
 
@@ -305,14 +319,19 @@
 
   all('[data-words]').forEach(function (h) {
     var words = h.textContent.trim().split(/\s+/);
+    /* Read as one sentence. The separate words are only for the eye. */
+    h.setAttribute('aria-label', words.join(' '));
+    var line = doc.createElement('span');
+    line.setAttribute('aria-hidden', 'true');
     h.textContent = '';
+    h.appendChild(line);
     words.forEach(function (w, i) {
       var s = doc.createElement('span');
       s.className = 'word';
       s.textContent = w;
       s.style.setProperty('--n', i);
-      if (i) h.appendChild(doc.createTextNode(' '));
-      h.appendChild(s);
+      if (i) line.appendChild(doc.createTextNode(' '));
+      line.appendChild(s);
     });
   });
   var arriving = all('[data-rise], [data-words], [data-wipe], .path li');
@@ -358,29 +377,9 @@
       });
     }).observe(doc.body);
   }
-  /* ---------- The lesson follows the scroll ----------
-     The sheet holds still while its track passes. Scrolling picks the step, and the picture then moves
-     there by itself, so stopping anywhere leaves a finished step. "at" runs from 0 (step 1) to 4 (step 5). */
-
-  var track = one('.track');
-  var STEPS = 5, REST = 0.25, SPAN = STEPS - 1 + REST * 2;
-  var at = -1, wanted = 0, frame = 0, pending = null, last = 0, pace = 1, TAKES = 600;
-
-  function room() { return track.offsetHeight - one('.sheet', track).offsetHeight; }
-  function pinTop() { return parseFloat(getComputedStyle(one('.sheet', track)).top) || 0; }
-  function position() {
-    var p = (pinTop() - track.getBoundingClientRect().top) / Math.max(room(), 1);
-    return Math.min(Math.max(p * SPAN - REST, 0), STEPS - 1);
-  }
-  function scrollToStep(n) {
-    pending = { step: n, until: Date.now() + 900 };
-    var top = track.getBoundingClientRect().top + scrollY - pinTop() + ((n - 1 + REST) / SPAN) * room();
-    scrollTo({ top: Math.round(top), behavior: 'smooth' });
-  }
-  function stepAfter(shown, max) {
-    var from = pending && Date.now() < pending.until ? pending.step : shown;
-    return Math.min(from + 1, max);
-  }
+  /* ---------- The homepage example's moving drawings ----------
+     A step button sets where the drawing should be, and it moves there by itself.
+     "at" runs from 0 (step 1) to 4 (step 5). */
 
   /* 0 to 1 across the middle of the move from step a to the next one. */
   function move(t, a) {
@@ -407,6 +406,7 @@
       fade(p.offlabel, between(cut, 0.1, 0.6));
       fade(p.space, between(cut, 0.2, 0.9));
       fade(p.l100, 1 - between(cut, 0.1, 0.5));
+      fade(p.axis80, between(cut, 0.5, 0.9));
       fade(p.l80, Math.max(between(cut, 0.5, 0.9) * (1 - between(split, 0, 0.4)), between(join, 0.6, 1)));
       p.cut.forEach(function (n, i) { n.setAttribute('opacity', (between(split, 0.1 + i * 0.12, 0.4 + i * 0.12) * (1 - between(join, 0.4, 0.8))).toFixed(3)); });
       p.fifth.forEach(function (n, i) { n.setAttribute('opacity', (between(split, 0.2 + i * 0.12, 0.5 + i * 0.12) * (1 - between(join, 0.2, 0.6))).toFixed(3)); });
@@ -437,79 +437,33 @@
       fade(p.count, between(move(t, 2), 0.3, 1));
     }
   };
-  var pieces = track ? { math: parts('math'), science: parts('science') } : {};
-
-  function paint(now) {
-    frame = 0;
-    if (!track || !scrolly()) return;
-    var goal = Math.round(position()), time = performance.now(), gone = Math.min(time - last, 50);
-    /* However far the goal is, the picture takes the same time to reach it. */
-    if (goal !== wanted || at === wanted) { wanted = goal; pace = Math.max(1, Math.abs(wanted - at)) / TAKES; }
-    last = time;
-    var left = wanted - at;
-    at = now || at < 0 || Math.abs(left) <= gone * pace ? wanted : at + (left > 0 ? 1 : -1) * gone * pace;
-    var id = one('.lesson.current').getAttribute('data-lesson');
-    stage[id](at, pieces[id]);
-    lessons[id].show(Math.round(at) + 1);
-    if (at !== wanted) queue();
+  var TAKES = 600, places = {};
+  Object.keys(lessons).forEach(function (id) { places[id] = { at: 0, goal: 0, pace: 1, last: 0, frame: 0, parts: parts(id) }; });
+  function moveStage(id, goal, now) {
+    var p = places[id];
+    if (!p) return;
+    p.goal = goal;
+    if (now || !staged()) { p.at = goal; stage[id](p.at, p.parts); return; }
+    /* However far the goal is, the drawing takes the same time to reach it. */
+    p.pace = Math.max(1, Math.abs(goal - p.at)) / TAKES;
+    p.last = performance.now();
+    if (!p.frame) p.frame = requestAnimationFrame(function () { tick(id); });
   }
-  function queue() { if (!frame) frame = requestAnimationFrame(function () { paint(false); }); }
-
-  /* If the largest step can't fit, as with very large text, use the buttons-only lesson. */
-  var heights = {};
-  function setHeight(id) {
-    var sheet = one('.sheet', track);
-    if (heights[id]) sheet.style.setProperty('--h', heights[id] + 'px');
-    else sheet.style.removeProperty('--h');
+  function tick(id) {
+    var p = places[id], time = performance.now(), far = Math.min(time - p.last, 50) * p.pace, left = p.goal - p.at;
+    p.frame = 0;
+    p.last = time;
+    p.at = !staged() || Math.abs(left) <= far ? p.goal : p.at + (left > 0 ? far : -far);
+    stage[id](p.at, p.parts);
+    if (p.at !== p.goal) p.frame = requestAnimationFrame(function () { tick(id); });
   }
-  function measure(lesson, answer) {
-    var sheet = one('.sheet', track), id = lesson.getAttribute('data-lesson'), most = 0;
-    heights[id] = 0; setHeight(id);
-    var cap = sheet.offsetHeight;
-    sheet.classList.add('measure');
-    [false, true].forEach(function (o) { answer.open = o; most = Math.max(most, sheet.offsetHeight); });
-    sheet.classList.remove('measure');
-    heights[id] = Math.min(cap, most + 2);
-    setHeight(id);
-  }
-  function fits() {
-    var sheet = one('.sheet', track), current = one('.lesson.current'), ok = true;
-    all('[data-lesson]').forEach(function (l) {
-      all('.lesson').forEach(function (x) { x.classList.toggle('current', x === l); });
-      /* Compare the lowest line of any step with the controls at their tallest. */
-      var d = one('.answer', l), was = d.open, buttons = all('.lesson-controls .btn', l);
-      var hid = buttons.map(function (n) { return n.hidden; });
-      buttons.forEach(function (n) { n.hidden = false; });
-      measure(l, d);
-      [false, true].forEach(function (o) {
-        d.open = o;
-        var floor = one('.lesson-controls', l).getBoundingClientRect().top;
-        all('.step > *', l).forEach(function (n) {
-          if (getComputedStyle(n).position !== 'absolute' && n.getBoundingClientRect().bottom > floor + 1) ok = false;
-        });
-        if (sheet.scrollHeight > sheet.clientHeight + 1) ok = false;
-      });
-      buttons.forEach(function (n, i) { n.hidden = hid[i]; });
-      d.open = was;
-    });
-    all('.lesson').forEach(function (x) { x.classList.toggle('current', x === current); });
-    setHeight(current.getAttribute('data-lesson'));
-    return ok;
-  }
-  if (track) {
-    var allowed = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 600px)');
-    var width = 0;
-    var setMode = function () {
-      width = innerWidth;
-      rootClass.toggle('scrolly', allowed.matches);
-      if (allowed.matches && !fits()) rootClass.remove('scrolly');
-      paint(true);
+  if (showButtons.length) {
+    var setStaged = function () {
+      rootClass.toggle('staged', !calm.matches);
+      Object.keys(lessons).forEach(function (id) { lessons[id].redraw(); });
     };
-    setMode();
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(setMode);
-    allowed.addEventListener('change', setMode);
-    addEventListener('resize', function () { if (innerWidth !== width) setMode(); else queue(); });
-    addEventListener('scroll', queue, { passive: true });
+    setStaged();
+    calm.addEventListener('change', setStaged);
   }
 
   /* ---------- Course and goal guide: choices live in these two menus only ---------- */
@@ -540,6 +494,8 @@
       var actions = el('p', 'actions');
       var bookLink = one('a[data-book="hero"]').cloneNode(true);
       bookLink.setAttribute('data-book', 'guide');
+      /* Only the subject decides the address. The course and goal are never part of it. */
+      bookLink.setAttribute('href', data.booking[course.group]);
       var more = el('a', 'link', 'More about ' + course.name);
       more.setAttribute('href', course.id + '.html');
       carry(more);
