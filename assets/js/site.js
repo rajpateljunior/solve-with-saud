@@ -242,13 +242,13 @@
   if (ideas.length) { foldIdeas(); phone.addEventListener('change', foldIdeas); }
 
   /* ---------- Reviews take turns ----------
-     Each stays seven seconds. They hold while someone points at them, tabs into them or presses pause,
-     and while the section or the page is out of sight. */
+     Each stays seven seconds. They hold while someone points at them or tabs into them, and while the
+     section or the page is out of sight. Choosing one, by dot or swipe, stops the turns for good. */
 
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   all('.reviews').forEach(function (box) {
     var list = one('ul', box), items = all('li', list), current = 0, timer = 0;
-    var paused = false, over = false, within = false, inView = !window.IntersectionObserver;
+    var chosen = false, over = false, within = false, inView = !window.IntersectionObserver;
     if (items.length < 2) return;
     var bar = doc.createElement('div');
     bar.className = 'turns';
@@ -259,24 +259,15 @@
       b.type = 'button';
       b.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + items.length);
       b.appendChild(doc.createElement('span'));
-      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('click', function () { choose(i); });
       bar.appendChild(b);
       return b;
     });
-    var pause = doc.createElement('button');
-    pause.type = 'button';
-    pause.className = 'pause';
-    pause.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M7 4l13 8-13 8z"/></svg>';
-    pause.addEventListener('click', function () { paused = !paused; run(); });
-    bar.appendChild(pause);
-
     function run() {
       clearTimeout(timer);
-      pause.classList.toggle('off', paused);
-      pause.setAttribute('aria-label', paused ? 'Play the reviews' : 'Pause the reviews');
       /* Read a new review aloud only when the visitor chose it. */
-      list.setAttribute('aria-live', paused || over || within ? 'polite' : 'off');
-      if (!calm.matches && !paused && !over && !within && inView && !doc.hidden) timer = setTimeout(function () { show(current + 1); }, 7000);
+      list.setAttribute('aria-live', chosen || over || within ? 'polite' : 'off');
+      if (!calm.matches && !chosen && !over && !within && inView && !doc.hidden) timer = setTimeout(function () { show(current + 1); }, 7000);
     }
     function show(i) {
       current = (i + items.length) % items.length;
@@ -285,6 +276,7 @@
       dots.forEach(function (b, k) { b.setAttribute('aria-current', String(k === current)); });
       run();
     }
+    function choose(i) { chosen = true; show(i); }
     /* Only a mouse can point without pressing. A tap must not leave the reviews held. */
     box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; run(); });
     box.addEventListener('pointerleave', function () { over = false; run(); });
@@ -294,7 +286,7 @@
     list.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
     list.addEventListener('touchend', function (e) {
       var x = e.changedTouches[0].clientX - startX, y = e.changedTouches[0].clientY - startY;
-      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) show(current + (x < 0 ? 1 : -1));
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) choose(current + (x < 0 ? 1 : -1));
     }, { passive: true });
     doc.addEventListener('visibilitychange', run);
     if (window.IntersectionObserver) new IntersectionObserver(function (l) { inView = l[l.length - 1].isIntersecting; run(); }, { threshold: 0.3 }).observe(box);
