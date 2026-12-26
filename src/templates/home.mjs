@@ -90,7 +90,7 @@ export function home() {
 <img class="bio-photo" src="assets/img/saud-800.webp" srcset="assets/img/saud-400.webp 400w, assets/img/saud-800.webp 800w" sizes="(max-width: 760px) 240px, 340px" width="800" height="800" alt="Saud, smiling, in a white button-up shirt">
 <div class="bio-copy">
 ${kinetic('bio-t', 'Meet Saud')}
-<p>Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I work one-on-one with ${site.students}, and I graduated summa cum laude with a degree in Chemistry from Virginia Commonwealth University.</p>
+<p>Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I work one-on-one with ${site.students}. I graduated summa cum laude from Virginia Commonwealth University with a B.S. in Chemistry, and I earned my Master of Business Administration from Ashland University.</p>
 <p>When a problem goes wrong, there’s usually one step where it stopped making sense. I ask questions until we find it, and we work on that one idea. Then I hand the pencil back. The goal is a student who can do the next one without me.</p>
 </div>
 </div>
@@ -156,7 +156,6 @@ ${reviews(site.reviews)}
 ${kinetic('session-t', 'What a session is like, and what it costs')}
 <p class="big-price"><strong>$${site.rate}</strong> <span>for ${site.minutes} minutes</span></p>
 <p>${book('session')}</p>
-<p class="hours">${site.hours} Square shows the exact openings.</p>
 ${talkFirst()}
 </div>
 <ol class="path">

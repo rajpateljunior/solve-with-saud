@@ -29,9 +29,6 @@ export const site = {
     science: 'https://book.squareup.com/appointments/h3gwu561r6chbb/location/LV4Z4DVGNJDB7/services/KGHPFRTDSWJO7LXELK5K5564',
   },
 
-  /* General hours only. Square decides what is really open. Keep it matching Square. */
-  hours: 'Sessions are on weekday evenings, <span class="nb">8–11 p.m.,</span> and weekend mornings, <span class="nb">9 a.m.–noon,</span> Eastern Time.',
-
   experience: '10+ years of tutoring experience',
   email: 'solvewithsaud@gmail.com',
   replyTime: 'I usually reply within 24 hours.',

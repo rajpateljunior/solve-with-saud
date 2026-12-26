@@ -22,7 +22,7 @@ Then open http://localhost:4540. Only your computer can see it.
 
 | To change | Edit |
 | --- | --- |
-| Name, email, price, session length, hours, credentials, Square addresses (general, math, science), cancellation terms, reply time | `src/data/site.mjs` |
+| Name, email, price, session length, credentials, Square addresses (general, math, science), cancellation terms, reply time | `src/data/site.mjs` |
 | Reviews | `reviews` in `src/data/site.mjs`. The section is hidden until there is one. Use real quotes, with permission. Never put a quote here without it: this repository is public. |
 | Privacy facts only Saud can confirm, and the page's date | `privacyFacts` and `privacyUpdated` in `src/data/site.mjs`. A fact stays off the page while it is empty. |
 | Visitor counting | `goatcounter` in `src/data/site.mjs`. See `docs/CAMPAIGNS.md` on Saud's Mac. |

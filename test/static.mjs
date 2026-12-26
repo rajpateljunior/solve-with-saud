@@ -104,7 +104,7 @@ for (const dir of [plain, out]) {
       ok(text.includes('Google Meet') && text.includes('shared online whiteboard'), `${at}: says how sessions happen`);
       ok(text.includes('up to 24 hours before the session'), `${at}: cancellation terms`);
       ok(text.includes('within 24 hours') && text.includes('free 10-minute call'), `${at}: reply time and free call`);
-      if (f === 'index.html') ok(/assets\/img\/saud-\d+\.webp/.test(h) && !h.includes('class="trust"') && text.includes('Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I work one-on-one with middle school, high school and college students, and I graduated summa cum laude with a degree in Chemistry from Virginia Commonwealth University.') && text.includes('One-on-one online math and science tutoring'), `${at}: photo and credentials under Meet Saud only`);
+      if (f === 'index.html') ok(/assets\/img\/saud-\d+\.webp/.test(h) && !h.includes('class="trust"') && text.includes('Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I work one-on-one with middle school, high school and college students. I graduated summa cum laude from Virginia Commonwealth University with a B.S. in Chemistry, and I earned my Master of Business Administration from Ashland University.') && text.includes('One-on-one online math and science tutoring'), `${at}: photo and credentials under Meet Saud only`);
       else ok(h.includes('class="who-photo"') && !h.includes('class="trust"') && text.includes('10+ years of tutoring experience'), `${at}: photo and credentials once, by the price`);
     }
     /* The menu always leads to the homepage's sections. Removed notes and sections stay gone. */
@@ -116,7 +116,7 @@ for (const dir of [plain, out]) {
     for (const q of h.matchAll(/<blockquote><p>“(.*?)”<\/p>/g)) ok(site.reviews.some((r) => r.quote === q[1]), `${at}: only approved reviews are shown`);
     ok(!('reviewsAwaitingPermission' in site), `${at}: no unapproved review in the public source`);
     ok(!/\[My child\]|\[[A-Z][^\]<]*\] said/.test(text), `${at}: no editing brackets`);
-    ok((text.match(/weekday evenings, 8–11 p\.m\., and weekend mornings, 9 a\.m\.–noon, Eastern Time\. Square shows the exact openings\./g) || []).length === (f === 'index.html' ? 1 : 0), `${at}: hours on the homepage only`);
+    ok(!/weekday evening|weekend morning|8–11|Eastern Time|exact openings/i.test(text), `${at}: no session hours`);
     ok(!/handles payment\. You can cancel|One student, one tutor\. The price|copy-btn/.test(h), `${at}: removed notes and copy button stay off`);
     ok([...h.matchAll(/<svg[^>]*role="img"[^>]*>/g)].every((m) => /aria-label="[^"]{12,}"/.test(m[0])) && !/<svg[^>]*role="img"[^>]*>(?!<g aria-hidden="true">)/.test(h), `${at}: drawings have one label and hide their inner words`);
     ok(!/class="drift"(?! aria-hidden="true")/.test(h), `${at}: decorative symbols are hidden from screen readers`);
