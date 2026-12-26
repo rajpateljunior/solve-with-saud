@@ -241,6 +241,73 @@
   }
   if (ideas.length) { foldIdeas(); phone.addEventListener('change', foldIdeas); }
 
+  /* ---------- Reviews take turns ----------
+     Each stays seven seconds. They hold while someone points at them, tabs into them or presses pause,
+     and while the section or the page is out of sight. */
+
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  all('.reviews').forEach(function (box) {
+    var list = one('ul', box), items = all('li', list), current = 0, timer = 0;
+    var paused = false, over = false, within = false, inView = !window.IntersectionObserver;
+    if (items.length < 2) return;
+    var bar = doc.createElement('div');
+    bar.className = 'turns';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Choose a review');
+    var dots = items.map(function (n, i) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + items.length);
+      b.appendChild(doc.createElement('span'));
+      b.addEventListener('click', function () { show(i); });
+      bar.appendChild(b);
+      return b;
+    });
+    var pause = doc.createElement('button');
+    pause.type = 'button';
+    pause.className = 'pause';
+    pause.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="bars" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M7 4l13 8-13 8z"/></svg>';
+    pause.addEventListener('click', function () { paused = !paused; run(); });
+    bar.appendChild(pause);
+
+    function run() {
+      clearTimeout(timer);
+      pause.classList.toggle('off', paused);
+      pause.setAttribute('aria-label', paused ? 'Play the reviews' : 'Pause the reviews');
+      /* Read a new review aloud only when the visitor chose it. */
+      list.setAttribute('aria-live', paused || over || within ? 'polite' : 'off');
+      if (!calm.matches && !paused && !over && !within && inView && !doc.hidden) timer = setTimeout(function () { show(current + 1); }, 7000);
+    }
+    function show(i) {
+      current = (i + items.length) % items.length;
+      var before = (current + items.length - 1) % items.length;
+      items.forEach(function (n, k) { n.classList.toggle('now', k === current); n.classList.toggle('gone', k === before && items.length > 2); });
+      dots.forEach(function (b, k) { b.setAttribute('aria-current', String(k === current)); });
+      run();
+    }
+    /* Only a mouse can point without pressing. A tap must not leave the reviews held. */
+    box.addEventListener('pointerenter', function (e) { over = e.pointerType === 'mouse'; run(); });
+    box.addEventListener('pointerleave', function () { over = false; run(); });
+    box.addEventListener('focusin', function (e) { within = e.target.matches(':focus-visible'); run(); });
+    box.addEventListener('focusout', function () { within = false; run(); });
+    var startX = 0, startY = 0;
+    list.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+    list.addEventListener('touchend', function (e) {
+      var x = e.changedTouches[0].clientX - startX, y = e.changedTouches[0].clientY - startY;
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) show(current + (x < 0 ? 1 : -1));
+    }, { passive: true });
+    doc.addEventListener('visibilitychange', run);
+    if (window.IntersectionObserver) new IntersectionObserver(function (l) { inView = l[l.length - 1].isIntersecting; run(); }, { threshold: 0.3 }).observe(box);
+
+    function mode() {
+      box.classList.toggle('turning', !calm.matches);
+      if (calm.matches) bar.remove(); else list.after(bar);
+      show(current);
+    }
+    mode();
+    calm.addEventListener('change', mode);
+  });
+
   /* ---------- Entrances ----------
      Each plays once, by itself, when its element arrives. Nothing waits on further scrolling. */
 
@@ -258,15 +325,18 @@
   });
   var arriving = all('[data-rise], [data-words], [data-wipe], .path li');
   if (window.IntersectionObserver) {
-    var watcher = new IntersectionObserver(function (list) {
+    var arrive = function (list, watching) {
       list.forEach(function (x) {
         if (!x.isIntersecting) return;
-        watcher.unobserve(x.target);
+        watching.unobserve(x.target);
         arriving.forEach(function (n) { if (n === x.target || (n.hasAttribute('data-wipe') && n.parentNode === x.target)) n.classList.add('seen'); });
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
+    };
+    var watcher = new IntersectionObserver(arrive, { rootMargin: '0px 0px -6% 0px' });
+    /* The logo waits until most of it can be seen. */
+    var patient = new IntersectionObserver(arrive, { threshold: 0.7 });
     /* A wiped element starts fully clipped, so its parent is watched instead. */
-    arriving.forEach(function (n) { watcher.observe(n.hasAttribute('data-wipe') ? n.parentNode : n); });
+    arriving.forEach(function (n) { (n.closest('.closing-art') ? patient : watcher).observe(n.hasAttribute('data-wipe') ? n.parentNode : n); });
   } else arriving.forEach(function (n) { n.classList.add('seen'); });
 
   /* ---------- Drifting symbols ----------
