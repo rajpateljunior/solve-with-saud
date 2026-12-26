@@ -344,31 +344,32 @@ html:not(.js) .switch { display: none; }
 
 /* ---------- Reviews ---------- */
 
-.reviews { padding-bottom: var(--section); }
-.reviews h2 { margin-bottom: 28px; }
-.reviews ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 20px clamp(24px, 3vw, 48px); }
-.reviews li { padding-top: 20px; border-top: 3px solid var(--glass-deep); }
-.reviews blockquote { margin: 0; }
-.reviews blockquote p { font-size: 1.15rem; }
-.reviews figcaption { margin-top: 12px; color: var(--ink-soft); font: 600 1.05rem var(--display); }
-/* One review, or a set that takes turns, is large. Without JavaScript, or with less motion, a set stays a plain list. */
-:is(.reviews.one, .reviews.turning) li { padding-top: 28px; }
-:is(.reviews.one, .reviews.turning) blockquote p { max-width: 24em; font: 700 clamp(1.5rem, 1.1rem + 1.7vw, 2.4rem)/1.25 var(--display); text-indent: -.42em; padding-left: .42em; }
-:is(.reviews.one, .reviews.turning) figcaption { margin-top: 18px; }
-/* Every review shares one space as tall as the longest, so nothing below moves. */
-.reviews.turning ul { grid-template-columns: minmax(0, 1fr); overflow: clip; border-top: 3px solid var(--glass-deep); }
-.reviews.turning li { grid-area: 1 / 1; border: 0; opacity: 0; visibility: hidden; transform: translateX(48px); transition: opacity .35s var(--ease), transform .5s var(--ease), visibility 0s .5s; }
-.reviews.turning li.gone { transform: translateX(-48px); }
-.reviews.turning li.now { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .2s var(--ease), transform .6s .2s var(--ease), visibility 0s; }
-.turns { display: flex; align-items: center; margin: 20px 0 0 -12px; }
-.turns button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.turns button span { display: block; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 6px; transition: width .3s var(--ease), background-color .3s var(--ease); }
-.turns button[aria-current="true"] span { width: 28px; background: var(--ink); }
-.turns .pause { margin-left: 8px; }
-.turns .pause svg { width: 22px; height: 22px; fill: currentColor; }
-.turns .pause .play, .turns .pause.off .bars { display: none; }
-.turns .pause.off .play { display: inline; }
-.c-goals + .reviews { padding-top: var(--section); }
+.reviews { --near: clamp(36px, 4.5vw, 64px); padding-bottom: var(--near); }
+.about:has(+ .reviews) { padding-bottom: clamp(36px, 4.5vw, 64px); }
+.c-goals + .reviews { padding-top: var(--near); }
+/* The heading and dots sit beside the words, so the panel is only as tall as the longest review. */
+.voices { display: grid; grid-template: "title words" auto "turns words" 1fr / minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); padding: clamp(28px, 3.6vw, 52px); border-radius: 18px; background: var(--ink); color: var(--white); }
+.voices h2 { grid-area: title; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.9rem); }
+.voices ul { grid-area: words; display: grid; gap: 28px; align-items: center; }
+.voices blockquote { margin: 0; }
+.voices blockquote p { max-width: 24em; font: 700 clamp(1.5rem, 1.15rem + 1.5vw, 2.3rem)/1.25 var(--display); text-indent: -.42em; padding-left: .42em; text-wrap: balance; }
+.voices figcaption { margin-top: 14px; color: var(--glass-deep); font: 600 1.1rem/1.35 var(--display); }
+/* Taking turns: every review shares one space, so nothing below moves. */
+.turning .voices ul { overflow: clip; }
+.turning .voices li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(48px); transition: opacity .35s var(--ease), transform .5s var(--ease), visibility 0s .5s; }
+.turning .voices li.gone { transform: translateX(-48px); }
+.turning .voices li.now { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .2s var(--ease), transform .6s .2s var(--ease), visibility 0s; }
+.turns { grid-area: turns; align-self: end; display: flex; margin: 8px 0 -14px -10px; }
+.turns button { display: grid; place-items: center; width: 34px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.turns button span { display: block; width: 12px; height: 12px; border: 2px solid var(--glass-deep); border-radius: 6px; transition: width .3s var(--ease), background-color .3s var(--ease); }
+.turns button[aria-current="true"] span { width: 26px; background: var(--glass-deep); }
+.turns button:focus-visible { outline: none; }
+.turns button:focus-visible span { outline: 2px solid var(--white); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .voices { grid-template: "title" auto "words" auto "turns" auto / minmax(0, 1fr); row-gap: 18px; padding: 26px 22px; }
+  .turns { margin-top: -6px; }
+  .voices blockquote p { font-size: clamp(1.3rem, .85rem + 2.6vw, 1.65rem); }
+}
 
 .cross { margin-top: 32px; }
 .closing { position: relative; overflow: clip; padding-block: clamp(20px, 3vw, 48px) clamp(80px, 11vw, 168px); }
