@@ -216,7 +216,60 @@
   });
   if (showButtons.length) showLesson('math');
 
-  /* ---------- Scroll motion ----------
+  /* ---------- Session ideas on course pages ----------
+     On a phone each idea folds under its heading, with the first one open. Wider screens show them all. */
+
+  var phone = matchMedia('(max-width: 760px)');
+  var ideas = all('.goal-row');
+  function foldIdeas() {
+    ideas.forEach(function (row, i) {
+      var h = one('h3', row), b = one('button', h);
+      if (phone.matches && !b) {
+        b = doc.createElement('button');
+        b.type = 'button';
+        b.textContent = h.textContent;
+        h.textContent = '';
+        h.appendChild(b);
+        var set = function (open) { row.classList.toggle('shut', !open); b.setAttribute('aria-expanded', String(open)); };
+        b.addEventListener('click', function () { set(row.classList.contains('shut')); });
+        set(i === 0);
+      } else if (!phone.matches && b) {
+        h.textContent = b.textContent;
+        row.classList.remove('shut');
+      }
+    });
+  }
+  if (ideas.length) { foldIdeas(); phone.addEventListener('change', foldIdeas); }
+
+  /* ---------- Entrances ----------
+     Each plays once, by itself, when its element arrives. Nothing waits on further scrolling. */
+
+  all('[data-words]').forEach(function (h) {
+    var words = h.textContent.trim().split(/\s+/);
+    h.textContent = '';
+    words.forEach(function (w, i) {
+      var s = doc.createElement('span');
+      s.className = 'word';
+      s.textContent = w;
+      s.style.setProperty('--n', i);
+      if (i) h.appendChild(doc.createTextNode(' '));
+      h.appendChild(s);
+    });
+  });
+  var arriving = all('[data-rise], [data-words], [data-wipe], .path li');
+  if (window.IntersectionObserver) {
+    var watcher = new IntersectionObserver(function (list) {
+      list.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        watcher.unobserve(x.target);
+        arriving.forEach(function (n) { if (n === x.target || (n.hasAttribute('data-wipe') && n.parentNode === x.target)) n.classList.add('seen'); });
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    /* A wiped element starts fully clipped, so its parent is watched instead. */
+    arriving.forEach(function (n) { watcher.observe(n.hasAttribute('data-wipe') ? n.parentNode : n); });
+  } else arriving.forEach(function (n) { n.classList.add('seen'); });
+
+  /* ---------- Drifting symbols ----------
      The scroll-craft engine drives everything marked data-sc-*. It starts only when the visitor
      hasn't asked for less motion and the screen is tall enough. */
 
@@ -244,12 +297,12 @@
     }).observe(doc.body);
   }
   /* ---------- The lesson follows the scroll ----------
-     The sheet holds still while its track passes. "at" runs from 0 (step 1) to 4 (step 5),
-     with a short rest at each step. */
+     The sheet holds still while its track passes. Scrolling picks the step, and the picture then moves
+     there by itself, so stopping anywhere leaves a finished step. "at" runs from 0 (step 1) to 4 (step 5). */
 
   var track = one('.track');
   var STEPS = 5, REST = 0.25, SPAN = STEPS - 1 + REST * 2;
-  var at = -1, wanted = 0, frame = 0, pending = null;
+  var at = -1, wanted = 0, frame = 0, pending = null, last = 0, pace = 1, TAKES = 600;
 
   function room() { return track.offsetHeight - one('.sheet', track).offsetHeight; }
   function pinTop() { return parseFloat(getComputedStyle(one('.sheet', track)).top) || 0; }
@@ -327,9 +380,12 @@
   function paint(now) {
     frame = 0;
     if (!track || !scrolly()) return;
-    wanted = position();
-    /* A little easing takes the notches out of a mouse wheel. */
-    at = now || at < 0 || Math.abs(wanted - at) < 0.002 ? wanted : at + (wanted - at) * 0.28;
+    var goal = Math.round(position()), time = performance.now(), gone = Math.min(time - last, 50);
+    /* However far the goal is, the picture takes the same time to reach it. */
+    if (goal !== wanted || at === wanted) { wanted = goal; pace = Math.max(1, Math.abs(wanted - at)) / TAKES; }
+    last = time;
+    var left = wanted - at;
+    at = now || at < 0 || Math.abs(left) <= gone * pace ? wanted : at + (left > 0 ? 1 : -1) * gone * pace;
     var id = one('.lesson.current').getAttribute('data-lesson');
     stage[id](at, pieces[id]);
     lessons[id].show(Math.round(at) + 1);
