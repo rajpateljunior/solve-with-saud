@@ -420,7 +420,6 @@ html:not(.js) .switch { display: none; }
 .c-hero-act { width: 100%; max-width: 400px; justify-self: end; }
 
 .who-photo { display: block; width: 100%; height: auto; border: 3px solid var(--glass-deep); border-radius: 50%; background: var(--white); }
-.own { margin-top: 12px; font-weight: 600; }
 .who { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; }
 .talk { display: grid; justify-items: start; }
 .address { font-weight: 700; overflow-wrap: anywhere; user-select: all; }

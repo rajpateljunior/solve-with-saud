@@ -274,7 +274,6 @@ export const courses = [
       'Online Calculus I tutoring with Saud, one-on-one, for limits, derivatives and integrals. $75 for 60 minutes. See what a derivative means on a graph.',
     opening:
       'Calculus I asks for two things at once: a new idea and a lot of dependable algebra. When an answer goes wrong, it helps to know which one slipped. I work on both, starting with what the question means.',
-    own: 'Taking it in college? You can book for yourself.',
     figure: 'secants',
     example: {
       title: 'What is a derivative measuring?',

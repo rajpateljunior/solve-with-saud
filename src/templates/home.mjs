@@ -56,7 +56,7 @@ const scienceLesson = lesson(
 );
 
 const homeFaq = [
-  ['Who are the sessions for?', 'Middle school, high school and college students taking any of the ten courses on this page. I teach every session myself, one student at a time. College students are welcome to book for themselves. A parent or guardian should book for anyone under 18.'],
+  ['Who are the sessions for?', 'Middle school, high school and college students taking any of the ten courses on this page. I teach every session myself, one student at a time. A parent or guardian should book for anyone under 18.'],
   basics.online,
   ['What should we bring to a session?', 'One question, assignment or topic is enough. Class notes, a review sheet or a problem that went wrong are all useful. If there’s work on the page already, leave it there, even if it’s crossed out.'],
   ['What if we don’t know where to start?', 'That’s a fine place to start. I would ask what the problem is about, what looks familiar and what doesn’t. We can go back one step at a time until we reach something you or your student can explain, then build from there.'],

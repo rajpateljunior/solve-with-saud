@@ -39,7 +39,7 @@ ${drift(symbols[c.id])}
 <p class="crumb"><a href="index.html#courses">All courses</a></p>
 <h1>Online ${c.name} Tutoring with Saud</h1>
 <div class="c-hero-row">
-<div class="hero-say"><p class="lede">${c.opening}</p>${c.own ? `\n<p class="own">${c.own}</p>` : ''}</div>
+<p class="lede">${c.opening}</p>
 <div class="c-hero-act">
 <p class="actions">${book('hero', c.group, undefined, 'btn btn-big')}</p>
 </div>
