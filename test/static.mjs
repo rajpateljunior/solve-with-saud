@@ -42,7 +42,7 @@ for (const dir of [plain, out]) {
       const want = dir === out ? base + (f === 'index.html' ? '' : f) : `./${f === 'index.html' ? '' : f}`;
       same(/rel="canonical" href="(.*?)"/.exec(h)?.[1], want, `${at}: canonical`);
     } else ok(h.includes('noindex') && !h.includes('rel="canonical"'), `${at}: not indexed`);
-    const og = /property="og:image" content="(.*?)"/.exec(h)[1].replace(base, '');
+    const og = /property="og:image" content="(.*?)"/.exec(h)[1].replace(base, '').split('?')[0];
     ok(existsSync(join(dir, og)), `${at}: social image exists`);
 
     /* Booking links */
@@ -119,7 +119,7 @@ for (const dir of [plain, out]) {
     ok(!/handles payment\. You can cancel|One student, one tutor\. The price|copy-btn/.test(h), `${at}: removed notes and copy button stay off`);
     ok([...h.matchAll(/<svg[^>]*role="img"[^>]*>/g)].every((m) => /aria-label="[^"]{12,}"/.test(m[0])) && !/<svg[^>]*role="img"[^>]*>(?!<g aria-hidden="true">)/.test(h), `${at}: drawings have one label and hide their inner words`);
     ok(!/class="drift"(?! aria-hidden="true")/.test(h), `${at}: decorative symbols are hidden from screen readers`);
-    if (!['index.html', '404.html'].includes(f)) ok(og === `assets/og/${f.replace('.html', '')}.png` && !h.includes('Two curves crossing'), `${at}: its own share image and description`);
+    if (!['index.html', '404.html'].includes(f)) ok(og === `assets/og/${f.replace('.html', '')}.png` && !h.includes('The Solve with Saud logo beside'), `${at}: its own share image and description`);
     ok(!/\b(AP|Honors)\b/.test(text), `${at}: no AP or Honors claim`);
     ok(!h.includes('class="reviews"') || site.reviews.length > 0, `${at}: reviews appear only when there are real ones`);
     if (f !== '404.html') { const d = JSON.parse(/ld\+json">(.*?)<\/script>/.exec(h)[1]); ok(site.degrees.every((x) => x.completed || !JSON.stringify(d).includes(x.school)), `${at}: unfinished degree is not given to search engines`); for (const n of d['@graph']) if (n.offers) same([n.offers.price, n.offers.priceCurrency], ['75', 'USD'], `${at}: price given to search engines`); }

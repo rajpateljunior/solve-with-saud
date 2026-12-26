@@ -181,7 +181,7 @@ ${lastWord(closingMark())}
     id: 'home', file: 'index.html', home: true, landing: true, og: 'home',
     title: `${site.service} | ${site.name}`,
     description: `Online math and science tutoring for ${site.students}, one-on-one with Saud. ${priceLine} in all ten courses.`,
-    ogAlt: 'Two curves crossing on a graph, beside the words Online Math and Science Tutoring with Saud',
+    ogAlt: 'The Solve with Saud logo beside the words Online Math and Science Tutoring with Saud',
     body,
   };
 }
