@@ -15,8 +15,7 @@ ${drift(o.symbols)}
 <div class="c-hero-row">
 <p class="lede">${o.lede}</p>
 <div class="c-hero-act">
-<p class="price"><strong>${priceLine}</strong></p>
-<p class="actions">${book('hero', o.group)}</p>
+<p class="actions">${book('hero', o.group, undefined, 'btn btn-big')}</p>
 </div>
 </div>
 </div>

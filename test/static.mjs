@@ -109,7 +109,7 @@ for (const dir of [plain, out]) {
     }
     /* The menu always leads to the homepage's sections. Removed notes and sections stay gone. */
     same([...h.matchAll(/<nav (?:class="nav-wide" )?aria-label="(?:Main|Menu)"><ul>(.*?)<\/ul>/g)].map((m) => [...m[1].matchAll(/href="[^"#]*?(index\.html)?#(\w+)"/g)].map((x) => (x[1] || '') + '#' + x[2]).join()), Array(2).fill(['about', 'courses', 'example', 'session', 'questions'].map((x) => (f === 'index.html' ? '#' : 'index.html#') + x).join()), `${at}: menu opens the homepage`);
-    ok(!/c-goals|One-on-one and online|See an example|The same price for every course|Bring a problem like this one|data-book="example"/.test(h), `${at}: removed items stay removed`);
+    ok(!/c-goals|One-on-one and online|See an example|class="price"|The same price for every course|Bring a problem like this one|data-book="example"/.test(h), `${at}: removed items stay removed`);
     /* Trust: nothing unfinished shown as finished, no "founder" introduction, no review without permission */
     ok(!/\bMBA\b|in progress/i.test(h), `${at}: the degree is spelled out`);
     ok(!/founder of|the founder/i.test(text), `${at}: no founder wording`);

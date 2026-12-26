@@ -29,7 +29,7 @@
   --body: Andika, "Math Symbols", "Andika Fallback", system-ui, sans-serif;
   --working: Andika, "Math Symbols", "Andika Fallback", sans-serif;
   --gutter: clamp(16px, 4.6vw, 72px);
-  --section: clamp(64px, 9vw, 136px);
+  --section: clamp(48px, 5.6vw, 80px);
   --radius: 10px;
   --ease: cubic-bezier(.23, 1, .32, 1);
 }
@@ -127,15 +127,15 @@ main [id] { scroll-margin-top: 8px; }
 .hero { background: var(--glass); }
 .hero > .wrap { padding-block: clamp(36px, 6vw, 92px) clamp(40px, 6vw, 92px); }
 .hero h1 { max-width: 13em; text-wrap: wrap; }
-.hero-act { display: grid; gap: 16px; margin-top: clamp(22px, 2.6vw, 40px); }
-/* The two choices sit side by side only where both surely fit, so nothing jumps when the fonts arrive. */
-@media (min-width: 481px) and (max-width: 600px) { .hero-act .actions { flex-direction: column; align-items: flex-start; } }
+/* The words on the left, and one large button on the right to balance them. */
+.hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(400px, 38%)); gap: 20px clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(18px, 2vw, 28px); }
+.hero-act .actions { flex-direction: column; align-items: stretch; gap: 8px; }
+.hero-act .link { justify-content: center; }
+.btn-big { width: 100%; min-height: 76px; font-size: 1.6rem; }
 .hero-act .btn, .hero-act .link { white-space: normal; max-width: 100%; }
-.hero-service { margin-top: clamp(18px, 2vw, 28px); max-width: none; font: 700 clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem)/1.15 var(--display); }
+.hero-service { max-width: none; font: 700 clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem)/1.15 var(--display); }
 .hours { font-weight: 600; }
 .lede { font-size: clamp(1.2rem, 1.08rem + .5vw, 1.5rem); line-height: 1.42; max-width: 34em; }
-.price { display: flex; flex-direction: column; gap: 2px; }
-.price strong { font: 700 clamp(1.45rem, 1.3rem + .6vw, 1.85rem)/1.15 var(--display); letter-spacing: -.005em; }
 .hot { color: var(--hot-text); font-weight: 700; }
 
 /* ---------- Figures ---------- */
@@ -284,6 +284,7 @@ html:not(.js) .switch { display: none; }
 
 .courses { padding-bottom: var(--section); }
 .courses h2 { margin-bottom: 28px; }
+.courses .two-col h2 { margin-bottom: 0; }
 .index li { border-top: 1px solid var(--rule); }
 .index li:last-child { border-bottom: 1px solid var(--rule); }
 .index a { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2px 24px; align-items: baseline; min-height: 64px; padding: 14px 0; text-decoration: none; transition: padding-left .2s var(--ease), background-color .15s var(--ease); }
@@ -415,8 +416,8 @@ html:not(.js) .switch { display: none; }
 .c-hero + .courses { padding-top: clamp(52px, 6vw, 88px); }
 .crumb a { display: inline-flex; align-items: center; min-height: 44px; }
 .c-hero h1 { font-size: clamp(2.15rem, 1.35rem + 4vw, 4.9rem); max-width: 12.5em; margin-top: 4px; }
-.c-hero-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(36px, 7vw, 120px); margin-top: clamp(18px, 2.4vw, 34px); align-items: start; }
-.c-hero-act { display: grid; gap: 16px; }
+.c-hero-row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px clamp(36px, 7vw, 120px); margin-top: clamp(18px, 2.4vw, 34px); align-items: center; }
+.c-hero-act { width: 100%; max-width: 400px; justify-self: end; }
 
 .who-photo { display: block; width: 100%; height: auto; border: 3px solid var(--glass-deep); border-radius: 50%; background: var(--white); }
 .own { margin-top: 12px; font-weight: 600; }
@@ -507,7 +508,9 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
   .c-hero { padding-top: 4px; }
   .c-hero-row { gap: 18px; margin-top: 14px; }
   .c-hero .lede { font-size: 1.12rem; line-height: 1.45; }
-  .c-hero-act { gap: 12px; }
+  .c-hero-act { max-width: none; }
+  .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .btn-big { min-height: 60px; font-size: 1.35rem; }
   .c-fig { position: static; }
   .staged .lesson-head h3 { font-size: 1.4rem; }
   .staged .step h4 { font-size: 1.2rem; margin-bottom: 4px; }

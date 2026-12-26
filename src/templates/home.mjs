@@ -76,10 +76,11 @@ export function home() {
 <section class="hero">
 <div class="wrap">
 <h1>Help your child make sense of the <span class="nowrap">next step.${ink.underline}</span></h1>
+<div class="hero-row">
 <p class="hero-service">One-on-one online math and science tutoring</p>
 <div class="hero-act">
-<p class="price"><strong>${priceLine}</strong></p>
-<p class="actions">${book('hero')}${callLink('hero')}</p>
+<p class="actions">${book('hero', 'general', undefined, 'btn btn-big')}${callLink('hero')}</p>
+</div>
 </div>
 </div>
 </section>

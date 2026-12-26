@@ -41,8 +41,7 @@ ${drift(symbols[c.id])}
 <div class="c-hero-row">
 <div class="hero-say"><p class="lede">${c.opening}</p>${c.own ? `\n<p class="own">${c.own}</p>` : ''}</div>
 <div class="c-hero-act">
-<p class="price"><strong>${priceLine}</strong></p>
-<p class="actions">${book('hero', c.group)}</p>
+<p class="actions">${book('hero', c.group, undefined, 'btn btn-big')}</p>
 </div>
 </div>
 </div>

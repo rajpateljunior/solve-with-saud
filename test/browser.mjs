@@ -584,7 +584,7 @@ section('Symbols behind course headings stay clear of the words', async () => {
     same(await s.page.evaluate(() => {
       const r = document.createRange(); r.selectNodeContents(document.querySelector('h1'));
       const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-      return [...document.querySelectorAll('.drift span')].filter((e) => [...r.getClientRects(), document.querySelector('.price').getBoundingClientRect()].some((t) => hit(e.getBoundingClientRect(), t))).map((e) => e.textContent);
+      return [...document.querySelectorAll('.drift span')].filter((e) => [...r.getClientRects(), document.querySelector('.btn-big').getBoundingClientRect()].some((t) => hit(e.getBoundingClientRect(), t))).map((e) => e.textContent);
     }), [], `${p} at ${width}`);
   } }
   await s.ctx.close();
