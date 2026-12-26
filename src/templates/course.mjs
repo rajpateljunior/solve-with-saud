@@ -1,4 +1,4 @@
-import { site, goals, priceLine } from '../data/site.mjs';
+import { site, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
 import { figures } from '../figures.mjs';
 import { book, credentials, faqList, equation, ask, kinetic, basics, photo, talkFirst, reviews } from './layout.mjs';
@@ -32,7 +32,6 @@ ${talkFirst()}
 
 export function course(c) {
   const x = c.example;
-  const an = /^[AEIOU]/.test(c.name) ? 'an' : 'a';
   const body = `
 <section class="c-hero" data-sc-act="flow">
 ${drift(symbols[c.id])}
@@ -42,8 +41,8 @@ ${drift(symbols[c.id])}
 <div class="c-hero-row">
 <div class="hero-say"><p class="lede">${c.opening}</p>${c.own ? `\n<p class="own">${c.own}</p>` : ''}</div>
 <div class="c-hero-act">
-<p class="price"><strong>${priceLine}</strong><span>One-on-one and online</span></p>
-<p class="actions">${book('hero', c.group)}<a class="link" href="#example">See an example</a></p>
+<p class="price"><strong>${priceLine}</strong></p>
+<p class="actions">${book('hero', c.group)}</p>
 </div>
 </div>
 </div>
@@ -61,7 +60,6 @@ ${drift(symbols[c.id])}
 </div>
 <div class="c-try"><div><h3>Your turn</h3><p>${x.tryIt}</p></div><details class="answer"><summary>Check the thinking</summary><p>${x.answer}</p></details></div>
 </div>
-<p class="actions after">${book('example', c.group)}<span>Bring a problem like this one, or something else from class.</span></p>
 </div>
 </section>
 
@@ -69,19 +67,6 @@ ${drift(symbols[c.id])}
 <div class="wrap two-col">
 <h2 id="topics-t">What we can work on in ${c.name}</h2>
 <dl class="topics">${c.topicNotes.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('\n')}</dl>
-</div>
-</section>
-
-<section class="c-goals" aria-labelledby="goals-t">
-<div class="wrap">
-${kinetic('goals-t', `Where ${an} ${c.name} session could begin`)}
-<div class="goal-rows">${goals
-    .map((g) => {
-      const [f, d, b] = c.goals[g.id];
-      return `<div class="goal-row"><h3>${g.label}</h3><div><p class="goal-focus">${f}</p><p>${d}</p></div><p class="goal-bring"><b>Bring</b> ${b}</p></div>`;
-    })
-    .join('\n')}</div>
-<div class="bring"><h3>Not sure what to bring?</h3><p><strong>${c.bringTip.item}.</strong> ${c.bringTip.detail}</p></div>
 </div>
 </section>
 

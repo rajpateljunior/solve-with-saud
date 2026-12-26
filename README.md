@@ -43,7 +43,7 @@ After a change to a worked example, update the matching line under "The arithmet
 ## Publishing
 
 - Public address: https://solvewithsaud.com
-- Repository: https://github.com/solvewithsaud/solve-with-saud. **It is public** and holds this source. `docs/`, `BRIEF.md`, `logos/` and `deliver/` stay on Saud's Mac.
+- Repository: https://github.com/rajpateljunior/solve-with-saud. **It is public** and holds this source. `docs/`, `BRIEF.md`, `logos/` and `deliver/` stay on Saud's Mac.
 - Hosting: GitHub Pages, published by `.github/workflows/publish.yml`. The domain is set in the repository's Pages settings.
 - Domain settings (DNS): Porkbun
 

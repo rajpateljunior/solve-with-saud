@@ -127,11 +127,13 @@ section('Mobile menu by touch and keyboard', async () => {
   await s.page.keyboard.press('Enter'); ok(await isOpen(), 'menu opens by keyboard');
   await s.page.keyboard.press('Tab'); same(await s.page.evaluate(() => document.activeElement.textContent), 'About Saud', 'Tab enters the menu');
   await s.page.touchscreen.tap(20, 800); ok(!(await isOpen()), 'tapping outside closes it');
-  for (const [label, hash] of [['About Saud', '#about'], ['How I teach', '#example'], ['Session and price', '#session'], ['FAQ', '#questions']]) {
-    await s.page.tap('.menu summary'); await s.page.tap(`.menu a:has-text("${label}")`); same(s.page.url(), `${main.url}chemistry.html${hash}`, `${label} stays on the course page`);
+  /* From any other page, every menu link opens that section of the homepage. */
+  for (const p of ['chemistry', 'geometry', 'math', 'privacy']) for (const [label, hash] of [['About Saud', '#about'], ['Courses', '#courses'], ['How I teach', '#example'], ['Session and price', '#session'], ['FAQ', '#questions']]) {
+    await s.go(p); await s.page.tap('.menu summary'); await s.page.tap(`.menu a:has-text("${label}")`); await s.page.waitForURL(`**/index.html${hash}`);
+    await s.page.evaluate(() => document.fonts.ready); await s.page.waitForTimeout(150);
+    const at = await s.page.evaluate((h) => { const e = document.querySelector(h); return [document.body.dataset.page, Math.round(e.getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom)]; }, hash);
+    ok(at[0] === 'home' && at[1] >= 14 && at[1] <= 18, `${label} on ${p} opens that part of the homepage (${at})`);
   }
-  await s.page.tap('.menu summary'); await s.page.tap('.menu a:has-text("Courses")'); await s.page.waitForURL('**/index.html#courses');
-  ok(true, 'menu link reaches the course list');
   await s.page.tap('.menu summary'); await s.page.tap('.menu a:has-text("FAQ")'); ok(!(await isOpen()), 'same-page link closes the menu');
   await s.ctx.close();
 
@@ -416,7 +418,7 @@ section('Scrolling never changes the lesson step', async () => {
 section('Links to a section stop just below the header', async () => {
   for (const [width, height] of [[1440, 900], [390, 844], [320, 640]]) {
     const s = await open({ width, height, motion: 'no-preference' });
-    for (const p of ['index', 'chemistry', 'math']) for (const id of p === 'index' ? ['about', 'courses', 'example', 'session', 'questions'] : p === 'math' ? ['courses', 'session', 'questions'] : ['about', 'example', 'session', 'questions']) for (const fresh of [true, false]) {
+    for (const p of ['index', 'chemistry', 'math']) for (const id of p === 'index' ? ['about', 'courses', 'example', 'session', 'questions'] : p === 'math' ? ['courses', 'session', 'questions'] : ['about', 'example', 'session', 'questions']) for (const fresh of p === 'index' ? [true, false] : [true]) {
       if (fresh) await s.go(p, `#${id}`); else { await s.go(p); await s.page.evaluate((i) => document.querySelector(`a[href="#${i}"]`).click(), id); }
       await s.page.evaluate(() => document.fonts.ready); await s.page.waitForTimeout(250);
       const v = await s.page.evaluate((i) => { const e = document.getElementById(i), bar = document.querySelector('.top').getBoundingClientRect().bottom, h = e.querySelector('h1,h2,h3'); return { gap: Math.round(e.getBoundingClientRect().top - bar), head: Math.round(h.getBoundingClientRect().top - bar), end: innerHeight + scrollY >= document.documentElement.scrollHeight - 2 }; }, id);
@@ -518,20 +520,6 @@ section('Turning motion off, large text and moved content', async () => {
   await f.ctx.close();
 });
 
-section('Session ideas fold on phones and show in full on wider screens', async () => {
-  const s = await open({ width: 390, height: 844 });
-  for (const c of courses) {
-    await s.go(c.id); const b = s.page.locator('.goal-row button');
-    same(await b.count(), 4, `${c.id}: four headings to press`); same(await s.page.locator('.goal-focus:visible').count(), 1, `${c.id}: the first is open`);
-    await b.nth(2).focus(); await s.page.keyboard.press('Enter');
-    same([await b.nth(2).getAttribute('aria-expanded'), await s.page.locator('.goal-focus:visible').count()], ['true', 2], `${c.id}: another opens by keyboard`);
-    await b.nth(2).click(); same(await s.page.locator('.goal-focus:visible').count(), 1, `${c.id}: and closes`);
-  }
-  await s.page.evaluate(axe); same(await s.page.evaluate(() => window.axe.run().then((r) => r.violations.map((x) => x.id + x.nodes[0].target))), [], 'folded: axe');
-  await s.page.setViewportSize({ width: 1280, height: 844 }); await s.page.waitForTimeout(150);
-  same([await s.page.locator('.goal-row button').count(), await s.page.locator('.goal-focus:visible').count()], [0, 4], 'wider screen: all four show'); await s.ctx.close();
-  const n = await open({ width: 390, height: 844, js: false }); await n.go('physics'); same(await n.page.locator('.goal-focus:visible').count(), 4, 'no JavaScript: all four show'); await n.ctx.close();
-});
 section('Course problems are stated in full on every width', async () => {
   const s = await open({ width: 320, height: 640, motion: 'no-preference' });
   for (const width of [320, 390, 1440]) { await s.page.setViewportSize({ width, height: 760 }); for (const c of courses) {
@@ -539,9 +527,9 @@ section('Course problems are stated in full on every width', async () => {
   } }
   await s.ctx.close();
 });
-section('The logo at the end of the homepage draws itself where it can be seen', async () => {
+for (const end of ['index', 'math', 'science']) section(`The logo at the end of ${end} draws itself where it can be seen`, async () => {
   for (const [width, height] of [[1440, 900], [1021, 768], [1020, 768], [837, 906], [761, 900], [390, 760], [320, 640]]) {
-    const s = await open({ width, height, motion: 'no-preference' }); await s.go('index'); await s.page.evaluate(() => document.fonts.ready);
+    const s = await open({ width, height, motion: 'no-preference' }); await s.go(end); await s.page.evaluate(() => document.fonts.ready);
     const clip = () => s.page.evaluate(() => getComputedStyle(document.querySelector('.closing-arrow')).clipPath);
     ok(/110%/.test(await clip()), `${width}: waits until it is reached`);
     await s.page.evaluate(() => { const e = document.querySelector('.closing-art'); scrollTo({ top: e.getBoundingClientRect().top + scrollY - innerHeight * 0.4, behavior: 'instant' }); }); await s.page.waitForTimeout(2100);

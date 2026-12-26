@@ -41,10 +41,6 @@ export const courses = [
       ['Signed numbers', 'Using a number line to decide which way to move before calculating.'],
       ['First equations', 'Undoing one operation at a time and checking the answer in the original line.'],
     ],
-    bringTip: {
-      item: 'Two problems from the same page',
-      detail: 'One your child got right and one that went wrong. Comparing the two often shows which idea is shaky.',
-    },
     goals: {
       understand: ['See why dividing a positive number by a fraction between 0 and 1 gives a bigger result', 'We would draw one division problem, count the pieces, and match the picture to the rule. Then we would try a fraction greater than 1 and see the result shrink.', 'One fraction problem that felt confusing, with any work already on the page'],
       homework: ['Talk through one signed-number problem, then set up the next', 'We would use a number line to check the direction of each move before calculating.', 'The current assignment, with the first tricky problem marked'],
@@ -87,10 +83,6 @@ export const courses = [
       ['Systems', 'Choosing between graphing, substitution and elimination, and knowing why.'],
       ['Word problems', 'Finding the starting amount and the rate before writing any algebra.'],
     ],
-    bringTip: {
-      item: 'A problem your child started and stopped',
-      detail: 'Leave the unfinished work on the page. The last line written is a good place for us to begin.',
-    },
     goals: {
       understand: ['Connect the slope on a graph to m in y = mx + b', 'We would plot one line and measure its rise over its run. With the equation in the form y = mx + b, the slope is m, the coefficient of x.', 'A graphing problem or a page of class notes on slope'],
       homework: ['Solve one linear equation slowly, naming the reason for every move', 'Then your child would lead the next problem while I listen for the step that needs work.', 'The assignment, with the first problem that caused trouble marked'],
@@ -133,10 +125,6 @@ export const courses = [
       ['Area', 'Cutting an unfamiliar shape into pieces your child already knows.'],
       ['Angles and parallel lines', 'Marking the figure until the equal angles are easy to see.'],
     ],
-    bringTip: {
-      item: 'The figure, with your child’s markings',
-      detail: 'Tick marks, labels and arrows show what they noticed. If the page is blank, we can mark it together.',
-    },
     goals: {
       understand: ['Use a sketch to see what makes two triangles similar', 'We would change the size, keep the angles, and watch which relationships stay the same.', 'The diagram or definition that didn’t make sense'],
       homework: ['Mark everything the problem gives you before writing a line', 'A marked figure often shows which theorem to use, so we would start there on the first problem.', 'The assignment, including its diagrams'],
@@ -181,10 +169,6 @@ export const courses = [
       ['Exponential models', 'Telling growth from decay and saying what each number stands for.'],
       ['Choosing a method', 'Looking at the form of an equation before starting the algebra.'],
     ],
-    bringTip: {
-      item: 'A recent quiz or graded assignment',
-      detail: 'It helps us separate a method your child hasn’t learned from an arithmetic slip along the way.',
-    },
     goals: {
       understand: ['See what the factors of a quadratic say about its graph', 'We would factor one and mark its real zeros. When a quadratic has real zeros, the vertex has the x-value halfway between them. When it has none, we would find the vertex another way.', 'A quadratic your child has factored or graphed in class'],
       homework: ['Choose a method for one polynomial problem before starting it', 'We would look at the number of terms and any common factor, then let those point to the first step.', 'The assignment and one worked example from class'],
@@ -227,10 +211,6 @@ export const courses = [
       ['Graphs', 'Reading height, midline and period before plotting points.'],
       ['Right triangles', 'Choosing sine, cosine or tangent from the sides you have and the side you want.'],
     ],
-    bringTip: {
-      item: 'The unit circle or formula sheet your class uses',
-      detail: 'We can work out which entries need to be memorized and which ones your child can rebuild.',
-    },
     goals: {
       understand: ['Connect a right triangle to a point on the unit circle', 'We would place a 30° triangle inside the circle and see sine become a height.', 'The unit circle handout from class, filled in or blank'],
       homework: ['Rewrite one identity using only sine and cosine', 'Then we would simplify one side at a time and say why each change is allowed.', 'The assignment and your child’s list of identities'],
@@ -273,10 +253,6 @@ export const courses = [
       ['Rational functions', 'Telling zeros, holes and asymptotes apart by looking at the factors.'],
       ['Domain', 'Asking which inputs are allowed before calculating anything.'],
     ],
-    bringTip: {
-      item: 'One line of notation your child can’t read aloud',
-      detail: 'If it’s hard to say in words, that’s a useful place to begin. We can translate it before solving anything.',
-    },
     goals: {
       understand: ['Follow one number through two functions to see composition work', 'Once the path makes sense with a number, we would replace it with x.', 'A composition or inverse problem from class notes'],
       homework: ['Find where a rational function is undefined before going further', 'We would factor the top and bottom, then decide what each factor tells us about the graph.', 'The assignment and any graph your child has started'],
@@ -320,10 +296,6 @@ export const courses = [
       ['Integrals', 'Building up a total from small pieces, then finding it efficiently.'],
       ['The algebra underneath', 'Factoring, fractions and exponents, practiced inside real Calculus problems.'],
     ],
-    bringTip: {
-      item: 'A full solution that came out wrong',
-      detail: 'Every line helps. We can find where it changed course and see whether the calculus or the algebra needs work.',
-    },
     goals: {
       understand: ['Watch a secant line become a tangent line', 'We would calculate a few slopes with numbers, then let the limit finish the job.', 'The definition of the derivative from your class notes'],
       homework: ['Name the rule each derivative needs before taking it', 'We would mark products, quotients and nested functions first, then work through one of them.', 'The problem set, with the first sticking point marked'],
@@ -366,10 +338,6 @@ export const courses = [
       ['Stoichiometry', 'Moving from grams to moles and back, with units guiding each step.'],
       ['The mole', 'Treating it as a counting word, like a dozen, for very small things.'],
     ],
-    bringTip: {
-      item: 'The problem and the periodic table your class uses',
-      detail: 'If it’s a lab question, bring the data table too. The units there often point to the first step.',
-    },
     goals: {
       understand: ['Draw what the electrons do in an ionic bond and a covalent bond', 'We would sketch one example of each and compare what is transferred with what is shared.', 'A bonding diagram or notes page that’s unclear'],
       homework: ['Balance one equation by keeping an atom count for each side', 'Your child would try the next one and tell me why each number goes where it does.', 'The assignment, with your child’s attempts still on it'],
@@ -412,10 +380,6 @@ export const courses = [
       ['Ecology', 'Tracing energy and matter through a food web, and predicting what a change would do.'],
       ['Reading data', 'Saying what a graph or lab table shows before explaining why.'],
     ],
-    bringTip: {
-      item: 'The diagram or vocabulary list for the current unit',
-      detail: 'Put a small mark beside words your child recognizes but can’t explain. Those are good ones to start with.',
-    },
     goals: {
       understand: ['Trace one process through the cell from start to finish', 'We might follow how a cell uses information in a gene to make a protein, and give each new word a job along the way.', 'The class diagram with the most unfamiliar words'],
       homework: ['Fill in one Punnett square and explain what each box means', 'Then your child would set up the next cross and tell me what they expect before filling it in.', 'The genetics worksheet or questions due next'],
@@ -458,10 +422,6 @@ export const courses = [
       ['Energy', 'Following energy from one form to another and checking that the total adds up.'],
       ['Units', 'Letting the units show when an equation has been set up the wrong way round.'],
     ],
-    bringTip: {
-      item: 'One word problem and the equation sheet your class uses',
-      detail: 'Underline what the question asks for. If your child has already drawn a sketch, bring that as well.',
-    },
     goals: {
       understand: ['Compare speed and acceleration using one short trip', 'We would describe the trip in words, sketch it, then graph it, and see what each version makes easy to notice.', 'The notes or graph where the two ideas got mixed up'],
       homework: ['Draw the forces on one object, then write the equation from the drawing', 'Your child would do the next diagram alone and explain where each arrow comes from.', 'The problem set, including any sketches so far'],

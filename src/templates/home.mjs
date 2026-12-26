@@ -77,13 +77,9 @@ export function home() {
 <div class="wrap">
 <h1>Help your child make sense of the <span class="nowrap">next step.${ink.underline}</span></h1>
 <p class="hero-service">One-on-one online math and science tutoring</p>
-<div class="hero-row">
-<div class="hero-say"><p class="lede">I’m Saud. I have over 10 years of tutoring experience, and I teach ${site.students}.</p>
-<p class="own">In college? You can book for yourself.</p></div>
 <div class="hero-act">
-<p class="price"><strong>${priceLine}</strong><span>The same price for every course</span></p>
+<p class="price"><strong>${priceLine}</strong></p>
 <p class="actions">${book('hero')}${callLink('hero')}</p>
-</div>
 </div>
 </div>
 </section>
@@ -93,7 +89,7 @@ export function home() {
 <img class="bio-photo" src="assets/img/saud-800.webp" srcset="assets/img/saud-400.webp 400w, assets/img/saud-800.webp 800w" sizes="(max-width: 760px) 240px, 340px" width="800" height="800" alt="Saud, smiling, in a white button-up shirt">
 <div class="bio-copy">
 ${kinetic('bio-t', 'Meet Saud')}
-<p>Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I graduated summa cum laude with a degree in Chemistry from Virginia Commonwealth University.</p>
+<p>Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I work one-on-one with ${site.students}, and I graduated summa cum laude with a degree in Chemistry from Virginia Commonwealth University.</p>
 <p>When a problem goes wrong, there’s usually one step where it stopped making sense. I ask questions until we find it, and we work on that one idea. Then I hand the pencil back. The goal is a student who can do the next one without me.</p>
 </div>
 </div>
@@ -118,7 +114,7 @@ ${courseNav()}
 </div>
 <div class="guide-static">
 <h3>Not sure what to ask for?</h3>
-<p>Any of these is a good reason to book. Each course page suggests a starting point for all four.</p>
+<p>Any of these is a good reason to book.</p>
 <ul>${goals.map((g) => `<li>${g.label}</li>`).join('')}</ul>
 </div>
 </aside>

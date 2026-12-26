@@ -1,5 +1,6 @@
 import { site, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
+import { closingMark } from '../figures.mjs';
 import { book, mail, faqList, ask, basics, lastWord } from './layout.mjs';
 import { drift, priceSection } from './course.mjs';
 
@@ -14,8 +15,8 @@ ${drift(o.symbols)}
 <div class="c-hero-row">
 <p class="lede">${o.lede}</p>
 <div class="c-hero-act">
-<p class="price"><strong>${priceLine}</strong><span>One-on-one and online</span></p>
-<p class="actions">${book('hero', o.group)}<a class="link" href="#courses">Find the course</a></p>
+<p class="price"><strong>${priceLine}</strong></p>
+<p class="actions">${book('hero', o.group)}</p>
 </div>
 </div>
 </div>
@@ -39,7 +40,7 @@ ${priceSection(o.group)}
 <p class="cross">${o.cross}</p>
 </div>
 </section>
-${lastWord('', o.group)}`;
+${lastWord(closingMark(), o.group)}`;
   return { id: o.id, service: `Online ${o.name} Tutoring`, file: `${o.id}.html`, landing: true, og: o.id, ogAlt: `${o.h1}. ${priceLine}, one-on-one.`, title: o.title, description: o.description, body };
 };
 

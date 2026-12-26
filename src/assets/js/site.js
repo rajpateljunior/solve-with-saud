@@ -208,31 +208,6 @@
   });
   if (showButtons.length) showLesson('math');
 
-  /* ---------- Session ideas on course pages ----------
-     On a phone each idea folds under its heading, with the first one open. Wider screens show them all. */
-
-  var phone = matchMedia('(max-width: 760px)');
-  var ideas = all('.goal-row');
-  function foldIdeas() {
-    ideas.forEach(function (row, i) {
-      var h = one('h3', row), b = one('button', h);
-      if (phone.matches && !b) {
-        b = doc.createElement('button');
-        b.type = 'button';
-        b.textContent = h.textContent;
-        h.textContent = '';
-        h.appendChild(b);
-        var set = function (open) { row.classList.toggle('shut', !open); b.setAttribute('aria-expanded', String(open)); };
-        b.addEventListener('click', function () { set(row.classList.contains('shut')); });
-        set(i === 0);
-      } else if (!phone.matches && b) {
-        h.textContent = b.textContent;
-        row.classList.remove('shut');
-      }
-    });
-  }
-  if (ideas.length) { foldIdeas(); phone.addEventListener('change', foldIdeas); }
-
   /* ---------- Reviews take turns ----------
      Each stays seven seconds. They hold while someone points at them or tabs into them, and while the
      section or the page is out of sight. Choosing one, by dot or swipe, stops the turns for good. */

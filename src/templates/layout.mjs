@@ -55,9 +55,9 @@ ${kinetic('closing-t', 'Bring the problem that isn’t making sense. We’ll sta
 
 export const equation = (s) => `<p class="eq">${esc(s).replace(/\n/g, '<br>')}</p>`;
 
-/* A link stays on the page whenever the page has that section itself. "Courses" always means all ten. */
+/* The menu always opens the homepage’s sections, whichever page it is used on. */
 const nav = (p) => {
-  const to = (id) => (p.home || (id !== 'courses' && p.body.includes(` id="${id}"`)) ? `#${id}` : `index.html#${id}`);
+  const to = (id) => `${p.home ? '' : 'index.html'}#${id}`;
   return [
     [to('about'), 'About Saud'],
     [to('courses'), 'Courses'],

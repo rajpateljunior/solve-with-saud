@@ -125,19 +125,17 @@ main [id] { scroll-margin-top: 8px; }
 /* ---------- Home: introduction ---------- */
 
 .hero { background: var(--glass); }
-.hero > .wrap { padding-block: clamp(36px, 7vw, 112px) clamp(48px, 8vw, 124px); }
+.hero > .wrap { padding-block: clamp(36px, 6vw, 92px) clamp(40px, 6vw, 92px); }
 .hero h1 { max-width: 13em; text-wrap: wrap; }
-.hero-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(36px, 7vw, 120px); align-items: start; margin-top: clamp(26px, 3.4vw, 52px); }
-.hero-act { display: grid; gap: 20px; }
-/* Always one above the other, so nothing jumps when the fonts arrive. */
-@media (min-width: 481px) { .hero-act .actions { flex-direction: column; align-items: flex-start; } }
+.hero-act { display: grid; gap: 16px; margin-top: clamp(22px, 2.6vw, 40px); }
+/* The two choices sit side by side only where both surely fit, so nothing jumps when the fonts arrive. */
+@media (min-width: 481px) and (max-width: 600px) { .hero-act .actions { flex-direction: column; align-items: flex-start; } }
 .hero-act .btn, .hero-act .link { white-space: normal; max-width: 100%; }
 .hero-service { margin-top: clamp(18px, 2vw, 28px); max-width: none; font: 700 clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem)/1.15 var(--display); }
 .hours { font-weight: 600; }
 .lede { font-size: clamp(1.2rem, 1.08rem + .5vw, 1.5rem); line-height: 1.42; max-width: 34em; }
 .price { display: flex; flex-direction: column; gap: 2px; }
 .price strong { font: 700 clamp(1.45rem, 1.3rem + .6vw, 1.85rem)/1.15 var(--display); letter-spacing: -.005em; }
-.price span { color: var(--ink-soft); }
 .hot { color: var(--hot-text); font-weight: 700; }
 
 /* ---------- Figures ---------- */
@@ -356,7 +354,7 @@ html:not(.js) .switch { display: none; }
 
 .reviews { --near: clamp(36px, 4.5vw, 64px); padding-bottom: var(--near); }
 .about:has(+ .reviews) { padding-bottom: clamp(36px, 4.5vw, 64px); }
-.c-goals + .reviews { padding-top: var(--near); }
+.c-topics:has(+ .reviews) { padding-bottom: clamp(36px, 4.5vw, 64px); }
 /* The heading and dots sit beside the words, so the panel is only as tall as the longest review. */
 .voices { display: grid; grid-template: "title words" auto "turns words" 1fr / minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); padding: clamp(28px, 3.6vw, 52px); border-radius: 18px; background: var(--ink); color: var(--white); }
 .voices h2 { grid-area: title; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.9rem); }
@@ -439,7 +437,6 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
 .why { padding-top: 18px; border-top: 3px solid var(--hot); font: 600 1.2rem/1.4 var(--display); }
 .c-try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px clamp(32px, 5vw, 88px); margin-top: clamp(28px, 3vw, 44px); padding-top: 24px; border-top: 1px solid var(--rule); align-items: start; }
 .c-try h3 { color: var(--hot-text); margin-bottom: 6px; }
-.after { margin-top: 30px; }
 /* The space above belongs to this section alone, so it never doubles up with the one before. */
 .courses:has(+ .c-topics) { padding-bottom: 0; }
 .c-topics { padding-block: clamp(32px, 4vw, 56px) 0; }
@@ -448,23 +445,8 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
 .prose p + p, .prose h3 + p { margin-top: 12px; }
 .prose h3:not(:first-child) { margin-top: 32px; }
 .c-topics { padding-bottom: var(--section); }
-.c-goals { padding-block: var(--section); background: var(--ink); color: var(--white); }
-.c-goals .goal-row { border-color: #3E655C; }
-.c-goals h2 { margin-bottom: 28px; }
-.goal-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3.4fr); gap: 8px clamp(24px, 3.4vw, 56px); padding-block: 24px; border-top: 1px solid var(--rule); }
-.goal-row h3 { font-weight: 600; font-size: 1.15rem; line-height: 1.35; }
-.goal-focus { font: 700 1.3rem/1.22 var(--display); letter-spacing: -.005em; margin-bottom: 6px; }
-.goal-row button { display: grid; grid-template-columns: minmax(0, 1fr) 20px; gap: 20px; align-items: center; width: 100%; min-height: 56px; padding: 10px 4px 10px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.goal-row button::after { content: ""; width: 18px; height: 18px; background: linear-gradient(currentColor, currentColor) center/18px 2.5px no-repeat; }
-.goal-row.shut button::after { background: linear-gradient(currentColor, currentColor) center/18px 2.5px no-repeat, linear-gradient(currentColor, currentColor) center/2.5px 18px no-repeat; }
-.goal-row:has(button) { gap: 8px; padding-block: 0 22px; }
-.goal-row.shut { padding-block: 0; }
-.goal-row.shut > :not(h3) { display: none; }
-.c-goals :focus-visible { outline-color: var(--white); }
-.goal-bring b { color: var(--glass-deep); }
-.goal-bring b, .guide-bring b { display: block; }
+.guide-bring b { display: block; }
 .guide-bring b { color: var(--hot-text); }
-.bring { border-top: 3px solid var(--glass-deep); padding-top: 24px; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3.4fr); gap: 8px clamp(24px, 3.4vw, 56px); }
 .c-price { background: var(--glass); padding-block: var(--section); }
 .c-price-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 40px clamp(40px, 7vw, 120px); align-items: center; }
 .c-price .creds div { border-color: var(--glass-deep); }
@@ -512,15 +494,14 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
   .bio-photo { max-width: 240px; }
   .faq-row { grid-template-columns: minmax(0, 1fr); }
   body { font-size: 1.0625rem; }
-  .hero > .wrap { padding-block: 30px 48px; }
-  .hero-row { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 22px; }
+  .hero > .wrap { padding-block: 30px 38px; }
   .teach-head { grid-template-columns: minmax(0, 1fr); }
   .switch button { flex: 1 1 100%; text-align: left; }
   .step { grid-template-columns: minmax(0, 1fr); }
   .bar { height: 56px; }
   .bar span { padding-left: 8px; font-size: 1rem; }
   .lesson-controls .btn { flex: 1 1 100%; }
-  .moves li, .topics div, .goal-row, .bring, .index a { grid-template-columns: minmax(0, 1fr); }
+  .moves li, .topics div, .index a { grid-template-columns: minmax(0, 1fr); }
   .guide-out { min-height: 0; }
   .guide-tool, .two-col, .c-hero-row, .c-example-grid, .c-try, .c-price-grid, .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .c-hero { padding-top: 4px; }
