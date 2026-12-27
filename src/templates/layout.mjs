@@ -84,9 +84,10 @@ export const contact = () => `<section class="contact" id="contact" aria-labelle
 <p class="small">A parent or guardian should write for any student under 18.</p>
 </div>
 <form class="contact-form" action="${site.formAction}" method="POST">
-<input type="hidden" name="_subject" value="New message from the website">
-<input type="hidden" name="_template" value="table">
-<p class="sr" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="access_key" value="${site.formKey}">
+<input type="hidden" name="subject" value="New message from the website">
+<input type="hidden" name="from_name" value="${site.name} website">
+<p class="sr" aria-hidden="true"><label>Leave this unchecked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
 <p><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="100" required></p>
 <p><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required></p>
 <p><label for="c-message">Message</label><textarea id="c-message" name="message" rows="5" maxlength="3000" required></textarea></p>
@@ -138,7 +139,7 @@ export function page(ctx, p) {
     `img-src 'self'${hosts}${count}`,
     (ads.enabled && ads.allowedHosts.length) || count ? `connect-src${hosts}${count}` : "connect-src 'none'",
     "base-uri 'none'",
-    `form-action ${p.form ? new URL(site.formAction).origin : "'none'"}`,
+    `form-action ${p.form ? `${new URL(site.formAction).origin} https://web3forms.com` : "'none'"}`,
   ].join('; ');
 
   const html = `<!DOCTYPE html>
