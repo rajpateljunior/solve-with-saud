@@ -299,9 +299,10 @@ html:not(.js) .switch { display: none; }
 .guide-out { min-height: 15rem; }
 .guide-out p + p { margin-top: 10px; }
 .guide-empty { color: var(--ink-soft); font-size: 1.2rem; line-height: 1.55; }
-/* Before a choice is made, the example sits in the middle of the space beside the menus. */
+/* Before a choice is made, the examples sit in the middle of the space beside the menus. */
 .guide-out:has(.guide-empty) { display: grid; align-self: stretch; align-content: center; }
 .guide-focus { font: 700 1.35rem/1.22 var(--display); letter-spacing: -.005em; }
+.guide-out .guide-empty + .guide-empty { margin-top: 24px; }
 .guide-out .actions { margin-top: 20px; }
 .guide-static ul { margin-top: 12px; }
 .guide-static li { padding: 10px 0; border-top: 1px solid var(--glass-deep); font: 600 1.15rem var(--display); }

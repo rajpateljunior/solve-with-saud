@@ -115,7 +115,7 @@ for (const dir of [plain, out]) {
     ok(!/founder of|the founder/i.test(text), `${at}: no founder wording`);
     for (const q of h.matchAll(/<blockquote><p>“(.*?)”<\/p>/g)) ok(site.reviews.some((r) => r.quote === q[1]), `${at}: only approved reviews are shown`);
     ok(!('reviewsAwaitingPermission' in site), `${at}: no unapproved review in the public source`);
-    ok(!/\[My child\]|\[[A-Z][^\]<]*\] said/.test(text), `${at}: no editing brackets`);
+    ok(!/“My child said|helping him in math/.test(text), `${at}: words that replace the original in a review stay in brackets`);
     ok(!/weekday evening|weekend morning|8–11|Eastern Time|exact openings/i.test(text), `${at}: no session hours`);
     ok(!/handles payment\. You can cancel|One student, one tutor\. The price|copy-btn/.test(h), `${at}: removed notes and copy button stay off`);
     ok([...h.matchAll(/<svg[^>]*role="img"[^>]*>/g)].every((m) => /aria-label="[^"]{12,}"/.test(m[0])) && !/<svg[^>]*role="img"[^>]*>(?!<g aria-hidden="true">)/.test(h), `${at}: drawings have one label and hide their inner words`);

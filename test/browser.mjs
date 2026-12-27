@@ -577,7 +577,7 @@ section('Reviews take turns', async () => {
   const n = await open({ width: 390, height: 844, js: false }); await n.page.goto(home); same(await n.page.locator('.reviews li:visible').count(), total, 'no JavaScript: all of them show'); await n.ctx.close();
   const one = await open({ width: 390, height: 844, motion: 'no-preference' });
   for (const [p, count] of [['index', 4], ['chemistry', 1], ['biology', 1]]) { await one.go(p); await one.page.waitForTimeout(900); same([await one.page.locator('.reviews li').count(), await one.page.locator('.reviews li:visible').count(), await one.page.locator('.turns').count()], [count, 1, count > 1 ? 1 : 0], `${p}, the real site: ${count} in all, one at a time`); }
-  await one.go('index'); ok((await one.page.innerText('.reviews')).includes('“My child said she learned'), 'natural wording'); await one.ctx.close(); five.server.close();
+  await one.go('index'); ok((await one.page.innerText('.reviews')).includes('“[My child] said she learned'), 'words that replace a name are in brackets'); await one.ctx.close(); five.server.close();
 });
 section('Symbols behind course headings stay clear of the words', async () => {
   const s = await open({ width: 1024, height: 800 });

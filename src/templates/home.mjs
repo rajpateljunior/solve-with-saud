@@ -112,7 +112,7 @@ ${courseNav()}
 <label for="g-goal">and wants to</label>
 <select id="g-goal" autocomplete="off"><option value="">choose a goal</option>${goals.map((g) => `<option value="${g.id}">${g.phrase}</option>`).join('')}</select>
 </div>
-<div class="guide-out" id="g-out" role="status"><p class="guide-empty">For example, a student getting ready for an Algebra I test could begin by comparing two ways to solve the same system.</p></div>
+<div class="guide-out" id="g-out" role="status"><p class="guide-empty">For example, a student getting ready for an Algebra I test could begin by comparing two ways to solve the same system.</p><p class="guide-empty">A student stuck on Chemistry homework could begin by balancing one equation, keeping an atom count for each side.</p></div>
 </div>
 <div class="guide-static">
 <h3>Not sure what to ask for?</h3>
