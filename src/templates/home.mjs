@@ -1,7 +1,7 @@
 import { site, goals, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
 import { closingMark, stages, water, ink } from '../figures.mjs';
-import { book, faqList, ask, kinetic, basics, callLink, talkFirst, reviews, lastWord } from './layout.mjs';
+import { book, faqList, ask, kinetic, basics, callLink, talkFirst, reviews, lastWord, contact } from './layout.mjs';
 import { courseNav } from './course.mjs';
 
 const bar = (label, parts) =>
@@ -99,7 +99,7 @@ ${kinetic('bio-t', 'Meet Saud')}
 <section class="courses" id="courses" aria-labelledby="courses-t">
 <div class="wrap">
 <h2 id="courses-t">Courses</h2>
-<ul class="subjects"><li><a href="math.html"><span class="index-name">Math tutoring</span> <span class="index-topics">Seven courses, Pre-Algebra to Calculus I</span></a></li><li><a href="science.html"><span class="index-name">Science tutoring</span> <span class="index-topics">Chemistry, Biology and Physics</span></a></li></ul>
+<ul class="subjects"><li><a href="math.html"><span class="index-name">Math tutoring</span> <span class="index-topics">Pre-Algebra to Calculus I</span></a></li><li><a href="science.html"><span class="index-name">Science tutoring</span> <span class="index-topics">Chemistry, Biology and Physics</span></a></li></ul>
 ${courseNav()}
 <aside class="guide" aria-labelledby="guide-t">
 <div class="guide-tool">
@@ -174,11 +174,12 @@ ${talkFirst()}
 </div>
 </section>
 
+${contact()}
 ${lastWord(closingMark())}
 <script type="application/json" id="guide-data">${JSON.stringify(guideData).replace(/</g, '\\u003c')}</script>`;
 
   return {
-    id: 'home', file: 'index.html', home: true, landing: true, og: 'home',
+    id: 'home', file: 'index.html', home: true, landing: true, form: true, og: 'home',
     title: `${site.service} | ${site.name}`,
     description: `Online math and science tutoring for ${site.students}, one-on-one with Saud. ${priceLine} in all ten courses.`,
     ogAlt: 'The Solve with Saud logo beside the words Online Math and Science Tutoring with Saud',

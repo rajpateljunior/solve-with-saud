@@ -33,6 +33,9 @@ export const site = {
   email: 'solvewithsaud@gmail.com',
   replyTime: 'I usually reply within 24 hours.',
 
+  /* The homepage form. FormSubmit (formsubmit.co) forwards each message to this address. No account. */
+  formAction: 'https://formsubmit.co/solvewithsaud@gmail.com',
+
   /* How a session happens. Confirmed by Saud on 25 December 2026. Keep it matching Square. */
   platform: 'Google Meet',
   cancellation: 'You can cancel or reschedule for free up to 24 hours before the session.',

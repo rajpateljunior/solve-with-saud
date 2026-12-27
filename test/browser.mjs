@@ -121,14 +121,14 @@ section('Mobile menu by touch and keyboard', async () => {
   await s.go('chemistry');
   const isOpen = () => s.page.evaluate(() => document.querySelector('.menu').open);
   await s.page.tap('.menu summary'); ok(await isOpen(), 'menu opens by touch');
-  same(await s.page.locator('.menu nav a').allTextContents(), ['About Saud', 'Courses', 'How I teach', 'Session and price', 'FAQ'], 'menu links');
+  same(await s.page.locator('.menu nav a').allTextContents(), ['About Saud', 'Courses', 'How I teach', 'Session and price', 'FAQ', 'Contact'], 'menu links');
   await s.page.keyboard.press('Escape'); ok(!(await isOpen()), 'Escape closes the menu');
   same(await s.page.evaluate(() => document.activeElement.textContent), 'Menu', 'focus returns to the menu button');
   await s.page.keyboard.press('Enter'); ok(await isOpen(), 'menu opens by keyboard');
   await s.page.keyboard.press('Tab'); same(await s.page.evaluate(() => document.activeElement.textContent), 'About Saud', 'Tab enters the menu');
   await s.page.touchscreen.tap(20, 800); ok(!(await isOpen()), 'tapping outside closes it');
   /* From any other page, every menu link opens that section of the homepage. */
-  for (const p of ['chemistry', 'geometry', 'math', 'privacy']) for (const [label, hash] of [['About Saud', '#about'], ['Courses', '#courses'], ['How I teach', '#example'], ['Session and price', '#session'], ['FAQ', '#questions']]) {
+  for (const p of ['chemistry', 'geometry', 'math', 'privacy']) for (const [label, hash] of [['About Saud', '#about'], ['Courses', '#courses'], ['How I teach', '#example'], ['Session and price', '#session'], ['FAQ', '#questions'], ['Contact', '#contact']]) {
     await s.go(p); await s.page.tap('.menu summary'); await s.page.tap(`.menu a:has-text("${label}")`); await s.page.waitForURL(`**/index.html${hash}`);
     await s.page.evaluate(() => document.fonts.ready); await s.page.waitForTimeout(150);
     const at = await s.page.evaluate((h) => { const e = document.querySelector(h); return [document.body.dataset.page, Math.round(e.getBoundingClientRect().top - document.querySelector('.top').getBoundingClientRect().bottom)]; }, hash);
@@ -432,7 +432,7 @@ section('Free-call links are counted as interest', async () => {
   await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); s.log.events.length = 0;
   for (const place of ['hero', 'price', 'questions']) await s.page.click(`[data-call=${place}]`);
   same(s.log.events, ['hero', 'price', 'questions'].map((placement) => ({ type: 'intro_call_click', detail: { page: 'home', placement } })), 'one small event each'); await s.ctx.close();
-  const n = await open({ js: false }); await n.go('index'); same(await n.page.locator('.address:visible').count(), 2, 'no JavaScript: address shown'); await n.ctx.close();
+  const n = await open({ js: false }); await n.go('index'); same(await n.page.locator('.address:visible').count(), 1, 'no JavaScript: address shown'); await n.ctx.close();
 });
 section('What a screen reader is given', async () => {
   const s = await open({ width: 1440, motion: 'no-preference' }); const cdp = await s.ctx.newCDPSession(s.page);

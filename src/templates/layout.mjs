@@ -4,7 +4,7 @@ export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /* The one place a booking link is made. The address is never altered. service is general, math or science. */
-export const book = (placement, service = 'general', label = 'See available times', cls = 'btn') =>
+export const book = (placement, service = 'general', label = 'Book Now', cls = 'btn') =>
   `<a class="${cls}" href="${site.booking[service]}" rel="external noopener noreferrer" referrerpolicy="no-referrer" data-book="${placement}">${label}</a>`;
 
 export const credentials = () => `<dl class="creds">
@@ -64,6 +64,7 @@ const nav = (p) => {
     [to('example'), 'How I teach'],
     [to('session'), 'Session and price'],
     [to('questions'), 'FAQ'],
+    [to('contact'), 'Contact'],
   ]
     .map(([href, label]) => `<li><a href="${href}">${label}</a></li>`)
     .join('');
@@ -74,9 +75,29 @@ const wordmark = (home, base) =>
 
 export const mail = (label = site.email) => `<a class="mail" href="mailto:${site.email}">${label}</a>`;
 
+/* A plain form, so it works without JavaScript. The form service emails each message to Saud. */
+export const contact = () => `<section class="contact" id="contact" aria-labelledby="contact-t">
+<div class="wrap two-col">
+<div>
+<h2 id="contact-t">Send me a message</h2>
+<p>Tell me the course and what you’d like help with. ${site.replyTime}</p>
+<p class="small">A parent or guardian should write for any student under 18.</p>
+</div>
+<form class="contact-form" action="${site.formAction}" method="POST">
+<input type="hidden" name="_subject" value="New message from the website">
+<input type="hidden" name="_template" value="table">
+<p class="sr" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
+<p><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="100" required></p>
+<p><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required></p>
+<p><label for="c-message">Message</label><textarea id="c-message" name="message" rows="5" maxlength="3000" required></textarea></p>
+<p class="actions"><button type="submit" class="btn">Send message</button></p>
+</form>
+</div>
+</section>`;
+
 /* Shown after a list of questions, for anything the list didn't answer. */
 export const ask = () =>
-  `<div class="ask"><h3>Have a question before you book?</h3><p>Email me the course and the topic, or ask for a free 10-minute call and we’ll set a time by email. ${site.replyTime}</p>${callLink('questions')}<p><strong class="address">${site.email}</strong></p></div>`;
+  `<div class="ask"><h3>Have a question before you book?</h3><p>Email me the course and the topic, or ask for a free 10-minute call and we’ll set a time by email. ${site.replyTime}</p>${callLink('questions')}</div>`;
 
 /* A heading that assembles word by word once it arrives. Plain text without motion. */
 export const kinetic = (id, words) => `<div class="kin"><h2 id="${id}" data-words>${words}</h2></div>`;
@@ -117,7 +138,7 @@ export function page(ctx, p) {
     `img-src 'self'${hosts}${count}`,
     (ads.enabled && ads.allowedHosts.length) || count ? `connect-src${hosts}${count}` : "connect-src 'none'",
     "base-uri 'none'",
-    "form-action 'none'",
+    `form-action ${p.form ? new URL(site.formAction).origin : "'none'"}`,
   ].join('; ');
 
   const html = `<!DOCTYPE html>
@@ -129,7 +150,7 @@ export function page(ctx, p) {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="${p.form ? 'strict-origin-when-cross-origin' : 'no-referrer'}">
 <meta name="theme-color" content="#FAFBF8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">
@@ -170,13 +191,10 @@ ${p.body}
 <div class="foot-about">
 <p class="foot-name"><img src="${base}assets/img/logo-light.svg" width="934" height="164" alt="${site.name}" loading="lazy"></p>
 <p>${site.service}.<br>Private, <span class="nb">one-on-one</span> sessions for ${site.students}.</p>
+<h2><a href="privacy.html">Your privacy</a></h2>
 </div>
 <nav aria-label="Courses"><h2>Courses</h2><ul><li><a href="math.html">Math</a></li><li><a href="science.html">Science</a></li></ul></nav>
 <div><h2>Get in touch</h2><ul><li>${book('footer', 'general', 'Book with Saud', 'foot-book')}</li><li>${mail()}</li></ul></div>
-</div>
-<div class="foot-privacy">
-<h2><a href="privacy.html">Your privacy</a></h2>
-<p>Square handles booking and payment on its own site.</p>
 </div>
 </div>
 </footer>
