@@ -72,10 +72,10 @@ for (const dir of [plain, out]) {
     for (const m of h.matchAll(/(?:src|href)="([^"#?]*assets\/[^"?]+)/g)) ok(existsSync(join(dir, m[1].replace(/^\/(saud-tutoring\/)?/, ''))), `${at}: ${m[1]} exists`);
     ok(!/src="(https?:)?\/\/|<link[^>]*href="(https?:)?\/\/(?!example\.org)/.test(h), `${at}: no outside resources`);
     ok(!/figma\.com\/(file|board|design)|meet\.google\.com/.test(h), `${at}: no private whiteboard or meeting address`);
-    ok(!/<form|<input|<iframe|style="/.test(h), `${at}: no forms, frames or inline styles`);
+    ok(!/<iframe|style="/.test(h) && (f === 'index.html' || !/<form|<input|<textarea/.test(h)), `${at}: no frames, inline styles or stray forms`);
     { const policy = /Content-Security-Policy" content="([^"]*)"/.exec(h)[1], counter = site.goatcounter && `https://${site.goatcounter}.goatcounter.com`;
-      ok(policy.includes("form-action 'none'") && (counter ? policy.includes(`connect-src ${counter}`) : policy.includes("connect-src 'none'")), `${at}: security policy blocks outside requests`);
-      same([...new Set(policy.match(/https?:[^\s;]+/g) || [])], counter ? [counter] : [], `${at}: the visitor counter is the only outside address allowed`); }
+      ok(policy.includes(f === 'index.html' ? 'form-action https://formsubmit.co' : "form-action 'none'") && (counter ? policy.includes(`connect-src ${counter}`) : policy.includes("connect-src 'none'")), `${at}: security policy blocks outside requests`);
+      same([...new Set(policy.match(/https?:[^\s;]+/g) || [])], [...(counter ? [counter] : []), ...(f === 'index.html' ? ['https://formsubmit.co'] : [])], `${at}: only the form service and visitor counter are allowed`); }
     const ids = [...h.matchAll(/ id="(.*?)"/g)].map((m) => m[1]);
     same(new Set(ids).size, ids.length, `${at}: unique ids`);
 
@@ -92,6 +92,7 @@ for (const dir of [plain, out]) {
     ok(!/middle and high school|questions from parents|Questions parents|Which course is it|hero-graph|rail-act/i.test(h), `${at}: no replaced wording or sections`);
     if (/middle school/i.test(h)) ok(!/middle school(?!, high school and college students)/i.test(h), `${at}: students described one way`);
     ok(h.includes('mailto:solvewithsaud@gmail.com'), `${at}: email shown`);
+    if (f === 'index.html') ok(h.includes('action="https://formsubmit.co/solvewithsaud@gmail.com" method="POST"'), `${at}: form goes to Saud's address`);
     same([...new Set(h.match(/[\w.+-]+@[\w-]+\.[a-z]+/g))], ['solvewithsaud@gmail.com'], `${at}: no other email`);
     ok(!/more than (10|ten)|Saud Tutoring|\bnine\b/i.test(h), `${at}: no old wording`);
     ok(h.includes('assets/img/logo.svg') && h.includes('aria-label="Solve with Saud'), `${at}: new logo and name`);
@@ -107,7 +108,7 @@ for (const dir of [plain, out]) {
       else ok(h.includes('class="who-photo"') && !h.includes('class="trust"') && text.includes('10+ years of tutoring experience'), `${at}: photo and credentials once, by the price`);
     }
     /* The menu always leads to the homepage's sections. Removed notes and sections stay gone. */
-    same([...h.matchAll(/<nav (?:class="nav-wide" )?aria-label="(?:Main|Menu)"><ul>(.*?)<\/ul>/g)].map((m) => [...m[1].matchAll(/href="[^"#]*?(index\.html)?#(\w+)"/g)].map((x) => (x[1] || '') + '#' + x[2]).join()), Array(2).fill(['about', 'courses', 'example', 'session', 'questions'].map((x) => (f === 'index.html' ? '#' : 'index.html#') + x).join()), `${at}: menu opens the homepage`);
+    same([...h.matchAll(/<nav (?:class="nav-wide" )?aria-label="(?:Main|Menu)"><ul>(.*?)<\/ul>/g)].map((m) => [...m[1].matchAll(/href="[^"#]*?(index\.html)?#(\w+)"/g)].map((x) => (x[1] || '') + '#' + x[2]).join()), Array(2).fill(['about', 'courses', 'example', 'session', 'questions', 'contact'].map((x) => (f === 'index.html' ? '#' : 'index.html#') + x).join()), `${at}: menu opens the homepage`);
     ok(!/c-goals|One-on-one and online|See an example|book for (?:yourself|themselves)|class="price"|The same price for every course|Bring a problem like this one|data-book="example"/.test(h), `${at}: removed items stay removed`);
     /* Trust: nothing unfinished shown as finished, no "founder" introduction, no review without permission */
     ok(!/\bMBA\b|in progress/i.test(h), `${at}: the degree is spelled out`);

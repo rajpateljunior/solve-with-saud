@@ -89,7 +89,7 @@ export const privacy = (ctx) => ({
   body: `
 <section class="c-hero plain"><div class="wrap"><h1>Privacy</h1><p class="small">Last updated ${site.privacyUpdated}</p></div></section>
 <section class="legal"><div class="wrap"><div class="prose">
-<p>When you email me or book a session, I receive the information you give me, such as your name, contact details and schoolwork. This site also receives basic technical information, such as your IP address, browser type and the pages you view.</p>
+<p>When you email me, send the contact form or book a session, I receive the information you give me, such as your name, contact details and schoolwork. This site also receives basic technical information, such as your IP address, browser type and the pages you view.</p>
 <p>I use this information to reply, schedule, teach, improve the site and run my business. I share it with service providers that help me do those things, including website, email, scheduling, payment and tutoring tools.</p>
 <p>A parent or guardian should book and email me for any student under 18.</p>
 <p>To see, correct or delete your information, email ${mail()}. I may need to keep some records.</p>
