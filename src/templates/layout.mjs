@@ -32,13 +32,13 @@ export const basics = {
 export const photo = (cls, size) =>
   `<img class="${cls}" src="assets/img/saud-400.webp" width="${size}" height="${size}" alt="Saud, smiling, in a white button-up shirt" loading="lazy">`;
 
-/* The free call is arranged by email. The address is written out once on every page, for anyone without an email app set up. */
+/* Course pages offer the free call by email. The homepage points to its form instead. The address is written out once on every page, for anyone without an email app set up. */
 export const callLink = (placement, label = 'Email me to request a free call', cls = 'link') => `<a class="${cls}" href="mailto:${site.email}?subject=Free%2010-minute%20call" data-call="${placement}">${label}</a>`;
 
 /* Shown only once there are real quotes in src/data/site.mjs. */
 export const reviews = (list) => list.length ? `<section class="reviews${list.length === 1 ? ' one' : ''}" aria-labelledby="reviews-t">
 <div class="wrap"><div class="voices">
-<h2 id="reviews-t">What families say</h2>
+<h2 id="reviews-t">What parents and students say</h2>
 <ul>${list.map((r) => `<li><figure><blockquote><p>“${esc(r.quote)}”</p></blockquote><figcaption>${esc(r.by)}</figcaption></figure></li>`).join('')}</ul>
 </div></div>
 </section>` : '';
@@ -79,7 +79,7 @@ export const contact = () => `<section class="contact" id="contact" aria-labelle
 <div class="wrap two-col">
 <div>
 <h2 id="contact-t">Send me a message</h2>
-<p>Tell me the course and what you’d like help with. ${site.replyTime}</p>
+<p>Tell me the course and what you’d like help with, or ask for a free 10-minute call and we’ll set a time by email. ${site.replyTime}</p>
 <p class="small">A parent or guardian should write for any student under 18.</p>
 </div>
 <form class="contact-form" action="${site.formAction}" method="POST">

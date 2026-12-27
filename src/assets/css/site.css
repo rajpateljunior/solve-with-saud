@@ -267,14 +267,8 @@ html:not(.js) .switch { display: none; }
 .bio-copy > p { font-size: 1.15rem; line-height: 1.6; max-width: 36em; }
 .bio-copy > p + p { margin-top: 16px; }
 
-/* ---------- Home: about ---------- */
+/* ---------- Credentials ---------- */
 
-.about { padding-block: var(--section); }
-.about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 7vw, 120px); align-items: start; }
-.about-copy h2 { margin-bottom: 26px; }
-.about-copy > p { font-size: 1.2rem; line-height: 1.55; }
-.moves { margin-top: 40px; }
-.moves li { display: grid; grid-template-columns: min(11rem, 38%) minmax(0, 1fr); gap: 6px 28px; padding-block: 20px; border-top: 1px solid var(--rule); }
 .creds { margin-top: 30px; }
 .creds div { padding-block: 13px; border-top: 1px solid var(--rule); }
 .creds dt { color: var(--ink-soft); font-size: 1rem; }
@@ -305,9 +299,8 @@ html:not(.js) .switch { display: none; }
 .guide-out { min-height: 15rem; }
 .guide-out p + p { margin-top: 10px; }
 .guide-empty { color: var(--ink-soft); font-size: 1.2rem; line-height: 1.55; }
-/* Before a choice is made, the two notes sit in the middle of the space beside the menus. */
+/* Before a choice is made, the example sits in the middle of the space beside the menus. */
 .guide-out:has(.guide-empty) { display: grid; align-self: stretch; align-content: center; }
-.guide-out .guide-empty + .guide-empty { margin-top: 28px; }
 .guide-focus { font: 700 1.35rem/1.22 var(--display); letter-spacing: -.005em; }
 .guide-out .actions { margin-top: 20px; }
 .guide-static ul { margin-top: 12px; }
@@ -356,6 +349,7 @@ html:not(.js) .switch { display: none; }
 .contact-form label { display: block; margin-bottom: 4px; font-weight: 700; }
 .contact-form input, .contact-form textarea { width: 100%; min-height: 52px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--white); color: var(--ink); font: 1.05rem/1.4 var(--body); }
 .contact-form textarea { resize: vertical; }
+.faq-solo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 clamp(32px, 5vw, 88px); align-items: start; }
 .ask { padding: 20px; background: var(--glass); border-radius: var(--radius); }
 .ask h3 { margin-bottom: 6px; font-size: 1.12rem; }
 .ask p { font-size: 1rem; }
@@ -366,8 +360,7 @@ html:not(.js) .switch { display: none; }
 /* ---------- Reviews ---------- */
 
 .reviews { --near: clamp(36px, 4.5vw, 64px); padding-bottom: var(--near); }
-.about:has(+ .reviews) { padding-bottom: clamp(36px, 4.5vw, 64px); }
-.c-topics:has(+ .reviews) { padding-bottom: clamp(36px, 4.5vw, 64px); }
+.bio:has(+ .reviews), .c-topics:has(+ .reviews) { padding-bottom: clamp(36px, 4.5vw, 64px); }
 /* The heading and dots sit beside the words, so the panel is only as tall as the longest review. */
 .voices { display: grid; grid-template: "title words" auto "turns words" 1fr / minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 88px); padding: clamp(28px, 3.6vw, 52px); border-radius: 18px; background: var(--ink); color: var(--white); }
 .voices h2 { grid-area: title; font-size: clamp(1.9rem, 1.4rem + 1.7vw, 2.9rem); }
@@ -489,7 +482,7 @@ html:not(.js) .switch { display: none; }
 @media (max-width: 1020px) {
   .step { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   .step h4 { grid-column: 1 / -1; }
-  .about-grid, .session-grid { grid-template-columns: minmax(0, 1fr); }
+  .session-grid { grid-template-columns: minmax(0, 1fr); }
   .drift { display: none; }
   .closing-art { width: 22vw; }
   .closing:has(.closing-art) .kin, .closing:has(.closing-art) .actions { max-width: calc(100% - 26vw); }
@@ -501,7 +494,7 @@ html:not(.js) .switch { display: none; }
 @media (max-width: 760px) {
   .bio-grid { grid-template-columns: minmax(0, 1fr); }
   .bio-photo { max-width: 240px; }
-  .faq-row { grid-template-columns: minmax(0, 1fr); }
+  .faq-row, .faq-solo { grid-template-columns: minmax(0, 1fr); }
   body { font-size: 1.0625rem; }
   .hero > .wrap { padding-block: 30px 38px; }
   .teach-head { grid-template-columns: minmax(0, 1fr); }
@@ -510,7 +503,7 @@ html:not(.js) .switch { display: none; }
   .bar { height: 56px; }
   .bar span { padding-left: 8px; font-size: 1rem; }
   .lesson-controls .btn { flex: 1 1 100%; }
-  .moves li, .topics div, .index a { grid-template-columns: minmax(0, 1fr); }
+  .topics div, .index a { grid-template-columns: minmax(0, 1fr); }
   .guide-out { min-height: 0; }
   .guide-tool, .two-col, .c-hero-row, .c-example-grid, .c-try, .c-price-grid, .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .c-hero { padding-top: 4px; }
@@ -521,7 +514,6 @@ html:not(.js) .switch { display: none; }
   .btn-big { min-height: 60px; font-size: 1.35rem; }
   .price-book { max-width: none; }
   .guide-empty { font-size: 1.0625rem; }
-  .guide-out .guide-empty + .guide-empty { margin-top: 18px; }
   .c-fig { position: static; }
   .staged .lesson-head h3 { font-size: 1.4rem; }
   .staged .step h4 { font-size: 1.2rem; margin-bottom: 4px; }

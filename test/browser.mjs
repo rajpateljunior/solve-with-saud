@@ -430,8 +430,10 @@ section('Links to a section stop just below the header', async () => {
 section('Free-call links are counted as interest', async () => {
   const s = await open({ width: 390, height: 844 }); await s.go('index');
   await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); s.log.events.length = 0;
-  for (const place of ['hero', 'questions']) await s.page.click(`[data-call=${place}]`);
-  same(s.log.events, ['hero', 'questions'].map((placement) => ({ type: 'intro_call_click', detail: { page: 'home', placement } })), 'one small event each'); await s.ctx.close();
+  await s.page.click('[data-call=hero]'); same(await s.page.locator('[data-call=hero]').getAttribute('href'), '#contact', 'homepage: the free call leads to the form');
+  same(s.log.events, [{ type: 'intro_call_click', detail: { page: 'home', placement: 'hero' } }], 'homepage: one small event');
+  await s.go('chemistry'); await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); s.log.events.length = 0; await s.page.click('[data-call=questions]');
+  same(s.log.events, [{ type: 'intro_call_click', detail: { page: 'chemistry', placement: 'questions' } }], 'course page: one small event'); await s.ctx.close();
   const n = await open({ js: false }); await n.go('index'); same(await n.page.locator('.mail:visible', { hasText: 'solvewithsaud@gmail.com' }).count(), 1, 'no JavaScript: address shown'); await n.ctx.close();
 });
 section('What a screen reader is given', async () => {

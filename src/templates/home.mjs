@@ -1,7 +1,7 @@
 import { site, goals, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
 import { closingMark, stages, water, ink } from '../figures.mjs';
-import { book, faqList, ask, kinetic, basics, callLink, reviews, lastWord, contact } from './layout.mjs';
+import { book, faqList, kinetic, basics, reviews, lastWord, contact } from './layout.mjs';
 import { courseNav } from './course.mjs';
 
 const bar = (label, parts) =>
@@ -79,7 +79,7 @@ export function home() {
 <div class="hero-row">
 <p class="hero-service">One-on-one online math and science tutoring</p>
 <div class="hero-act">
-<p class="actions">${book('hero', 'general', undefined, 'btn btn-big')}${callLink('hero')}</p>
+<p class="actions">${book('hero', 'general', undefined, 'btn btn-big')}<a class="link" href="#contact" data-call="hero">Request a free 10-minute call</a></p>
 </div>
 </div>
 </div>
@@ -96,6 +96,7 @@ ${kinetic('bio-t', 'Meet Saud')}
 </div>
 </section>
 
+${reviews(site.reviews)}
 <section class="courses" id="courses" aria-labelledby="courses-t">
 <div class="wrap">
 <h2 id="courses-t">Courses</h2>
@@ -111,7 +112,7 @@ ${courseNav()}
 <label for="g-goal">and wants to</label>
 <select id="g-goal" autocomplete="off"><option value="">choose a goal</option>${goals.map((g) => `<option value="${g.id}">${g.phrase}</option>`).join('')}</select>
 </div>
-<div class="guide-out" id="g-out" role="status"><p class="guide-empty">For example, a student getting ready for an Algebra I test could begin by comparing two ways to solve the same system.</p><p class="guide-empty">Your choices aren’t saved. The booking button opens Square’s math or science page and passes nothing else along.</p></div>
+<div class="guide-out" id="g-out" role="status"><p class="guide-empty">For example, a student getting ready for an Algebra I test could begin by comparing two ways to solve the same system.</p></div>
 </div>
 <div class="guide-static">
 <h3>Not sure what to ask for?</h3>
@@ -135,21 +136,6 @@ ${scienceLesson}
 </div>
 </section>
 
-<section class="about" aria-labelledby="about-t">
-<div class="wrap about-grid">
-<div class="about-copy">
-${kinetic('about-t', 'I listen for the step that stopped making sense.')}
-<p>In the price problem, the multiplication is rarely the hard part. The hard part is noticing that the second 20% belongs to a different number. A quick correction would miss that, so I ask questions first.</p>
-</div>
-<ol class="moves">
-<li><h3>Talk me through it</h3><p>I might ask the student to explain a problem in their own words, including the parts that feel shaky.</p></li>
-<li><h3>Find the step</h3><p>We go back to the line where it became confusing and look at that one idea, with a picture or smaller numbers if it helps.</p></li>
-<li><h3>Try one alone</h3><p>Then the student works a similar question without me leading. That shows us both what has settled.</p></li>
-</ol>
-</div>
-</section>
-
-${reviews(site.reviews)}
 <section class="session" id="session" aria-labelledby="session-t">
 <div class="wrap session-grid">
 <div class="session-price">
@@ -167,9 +153,9 @@ ${kinetic('session-t', 'What a session is like, and what it costs')}
 </section>
 
 <section class="questions" id="questions" aria-labelledby="questions-t">
-<div class="wrap">
+<div class="wrap faq-solo">
 <h2 id="questions-t">FAQ</h2>
-<div class="faq-row">${faqList(homeFaq)}${ask()}</div>
+<div>${faqList(homeFaq)}</div>
 </div>
 </section>
 
