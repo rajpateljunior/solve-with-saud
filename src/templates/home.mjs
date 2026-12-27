@@ -1,7 +1,7 @@
 import { site, goals, priceLine } from '../data/site.mjs';
 import { courses } from '../data/courses.mjs';
 import { closingMark, stages, water, ink } from '../figures.mjs';
-import { book, faqList, ask, kinetic, basics, callLink, talkFirst, reviews, lastWord, contact } from './layout.mjs';
+import { book, faqList, ask, kinetic, basics, callLink, reviews, lastWord, contact } from './layout.mjs';
 import { courseNav } from './course.mjs';
 
 const bar = (label, parts) =>
@@ -155,8 +155,7 @@ ${reviews(site.reviews)}
 <div class="session-price">
 ${kinetic('session-t', 'What a session is like, and what it costs')}
 <p class="big-price"><strong>$${site.rate}</strong> <span>for ${site.minutes} minutes</span></p>
-<p>${book('session')}</p>
-${talkFirst()}
+<p class="price-book">${book('session', 'general', undefined, 'btn btn-big')}</p>
 </div>
 <ol class="path">
 <li><h3>Choose an opening in Square</h3><p>Square shows the current times and takes care of the booking and payment.</p></li>

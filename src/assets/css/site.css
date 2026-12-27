@@ -304,7 +304,10 @@ html:not(.js) .switch { display: none; }
 .blanks select { appearance: none; width: 100%; min-height: 52px; margin-bottom: 14px; padding: 8px 40px 8px 2px; border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; background: no-repeat right 6px center/18px url(../img/caret.svg) transparent; color: var(--ink); font: 700 1.35rem/1.2 var(--display); cursor: pointer; }
 .guide-out { min-height: 15rem; }
 .guide-out p + p { margin-top: 10px; }
-.guide-empty { color: var(--ink-soft); }
+.guide-empty { color: var(--ink-soft); font-size: 1.2rem; line-height: 1.55; }
+/* Before a choice is made, the two notes sit in the middle of the space beside the menus. */
+.guide-out:has(.guide-empty) { display: grid; align-self: stretch; align-content: center; }
+.guide-out .guide-empty + .guide-empty { margin-top: 28px; }
 .guide-focus { font: 700 1.35rem/1.22 var(--display); letter-spacing: -.005em; }
 .guide-out .actions { margin-top: 20px; }
 .guide-static ul { margin-top: 12px; }
@@ -318,6 +321,7 @@ html:not(.js) .switch { display: none; }
 .session-price > * + *, .c-price-grid > div:first-child > * + * { margin-top: 18px; }
 .session-price .big-price, .c-price-grid .big-price { margin-top: 34px; }
 .session-price .big-price + p, .c-price-grid .big-price + p { margin-top: 32px; }
+.price-book { max-width: 440px; }
 .big-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font-family: var(--display); }
 .big-price strong { font-size: clamp(5.5rem, 3.5rem + 9vw, 12rem); font-weight: 800; line-height: .9; letter-spacing: -.02em; }
 .big-price span { font-size: clamp(1.4rem, 1.1rem + 1vw, 2.1rem); font-weight: 600; letter-spacing: -.005em; }
@@ -429,9 +433,6 @@ html:not(.js) .switch { display: none; }
 
 .who-photo { display: block; width: 100%; height: auto; border: 3px solid var(--glass-deep); border-radius: 50%; background: var(--white); }
 .who { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; }
-.talk { display: grid; justify-items: start; }
-.address { font-weight: 700; overflow-wrap: anywhere; user-select: all; }
-a.address { display: inline-flex; align-items: center; min-height: 44px; }
 .c-example { position: relative; z-index: 1; margin-top: calc(-1 * clamp(66px, 7vw, 110px)); }
 .c-example .sheet { border: 2px solid var(--ink); }
 .c-example-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 88px); align-items: start; }
@@ -518,6 +519,9 @@ a.address { display: inline-flex; align-items: center; min-height: 44px; }
   .c-hero-act { max-width: none; }
   .hero-row { grid-template-columns: minmax(0, 1fr); }
   .btn-big { min-height: 60px; font-size: 1.35rem; }
+  .price-book { max-width: none; }
+  .guide-empty { font-size: 1.0625rem; }
+  .guide-out .guide-empty + .guide-empty { margin-top: 18px; }
   .c-fig { position: static; }
   .staged .lesson-head h3 { font-size: 1.4rem; }
   .staged .step h4 { font-size: 1.2rem; margin-bottom: 4px; }

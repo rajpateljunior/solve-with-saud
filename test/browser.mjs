@@ -430,9 +430,9 @@ section('Links to a section stop just below the header', async () => {
 section('Free-call links are counted as interest', async () => {
   const s = await open({ width: 390, height: 844 }); await s.go('index');
   await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); s.log.events.length = 0;
-  for (const place of ['hero', 'price', 'questions']) await s.page.click(`[data-call=${place}]`);
-  same(s.log.events, ['hero', 'price', 'questions'].map((placement) => ({ type: 'intro_call_click', detail: { page: 'home', placement } })), 'one small event each'); await s.ctx.close();
-  const n = await open({ js: false }); await n.go('index'); same(await n.page.locator('.address:visible').count(), 1, 'no JavaScript: address shown'); await n.ctx.close();
+  for (const place of ['hero', 'questions']) await s.page.click(`[data-call=${place}]`);
+  same(s.log.events, ['hero', 'questions'].map((placement) => ({ type: 'intro_call_click', detail: { page: 'home', placement } })), 'one small event each'); await s.ctx.close();
+  const n = await open({ js: false }); await n.go('index'); same(await n.page.locator('.mail:visible', { hasText: 'solvewithsaud@gmail.com' }).count(), 1, 'no JavaScript: address shown'); await n.ctx.close();
 });
 section('What a screen reader is given', async () => {
   const s = await open({ width: 1440, motion: 'no-preference' }); const cdp = await s.ctx.newCDPSession(s.page);
@@ -594,10 +594,10 @@ section('Visitor counting in a separate test build', async () => {
   for (const signal of [undefined, 'gpc', 'dnt']) {
     const s = await open({ signal }); await s.ctx.addInitScript(() => { window.__countHere = true; window.__sent = []; navigator.sendBeacon = (u) => { window.__sent.push(u); return true; }; });
     await s.page.goto(site.url + 'chemistry.html?utm_source=google&utm_term=my+child&gclid=TeSt_1234567890abc');
-    await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); await s.page.click('[data-book=hero]'); await s.page.click('[data-call=price]');
+    await s.page.evaluate(() => document.addEventListener('click', (e) => e.preventDefault())); await s.page.click('[data-book=hero]'); await s.page.click('[data-call=questions]');
     const sent = (await s.page.evaluate(() => window.__sent)).map((u) => { const x = new URL(u); return [x.origin + x.pathname, x.searchParams.get('p'), x.searchParams.get('q'), x.searchParams.get('e')]; });
     const to = 'https://example-code.goatcounter.com/count';
-    same(sent, signal ? [] : [[to, '/chemistry', '?utm_source=google', null], [to, 'booking-chemistry-hero', null, 'true'], [to, 'intro-call-chemistry-price', null, 'true']], `${signal || 'no signal'}: one visit, one booking press, one call press, no click ID`);
+    same(sent, signal ? [] : [[to, '/chemistry', '?utm_source=google', null], [to, 'booking-chemistry-hero', null, 'true'], [to, 'intro-call-chemistry-questions', null, 'true']], `${signal || 'no signal'}: one visit, one booking press, one call press, no click ID`);
     same(await s.page.evaluate(() => [localStorage.length, document.cookie]), [0, ''], 'counting stores nothing'); same(s.log.errors, [], 'no errors'); await s.ctx.close();
   }
   site.server.close();

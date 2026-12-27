@@ -32,9 +32,8 @@ export const basics = {
 export const photo = (cls, size) =>
   `<img class="${cls}" src="assets/img/saud-400.webp" width="${size}" height="${size}" alt="Saud, smiling, in a white button-up shirt" loading="lazy">`;
 
-/* The free call is arranged by email. The address is always written out, for anyone without an email app set up. */
+/* The free call is arranged by email. The address is written out once on every page, for anyone without an email app set up. */
 export const callLink = (placement, label = 'Email me to request a free call', cls = 'link') => `<a class="${cls}" href="mailto:${site.email}?subject=Free%2010-minute%20call" data-call="${placement}">${label}</a>`;
-export const talkFirst = () => `<div class="talk"><p>Want to talk first? Email me and we’ll set a time for a free 10-minute call.</p>${callLink('price', site.email, 'address')}</div>`;
 
 /* Shown only once there are real quotes in src/data/site.mjs. */
 export const reviews = (list) => list.length ? `<section class="reviews${list.length === 1 ? ' one' : ''}" aria-labelledby="reviews-t">
