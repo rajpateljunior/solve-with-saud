@@ -74,8 +74,8 @@ for (const dir of [plain, out]) {
     ok(!/figma\.com\/(file|board|design)|meet\.google\.com/.test(h), `${at}: no private whiteboard or meeting address`);
     ok(!/<iframe|style="/.test(h) && (f === 'index.html' || !/<form|<input|<textarea/.test(h)), `${at}: no frames, inline styles or stray forms`);
     { const policy = /Content-Security-Policy" content="([^"]*)"/.exec(h)[1], counter = site.goatcounter && `https://${site.goatcounter}.goatcounter.com`;
-      ok(policy.includes(f === 'index.html' ? 'form-action https://formsubmit.co' : "form-action 'none'") && (counter ? policy.includes(`connect-src ${counter}`) : policy.includes("connect-src 'none'")), `${at}: security policy blocks outside requests`);
-      same([...new Set(policy.match(/https?:[^\s;]+/g) || [])], [...(counter ? [counter] : []), ...(f === 'index.html' ? ['https://formsubmit.co'] : [])], `${at}: only the form service and visitor counter are allowed`); }
+      ok(policy.includes(f === 'index.html' ? 'form-action https://api.web3forms.com https://web3forms.com' : "form-action 'none'") && (counter ? policy.includes(`connect-src ${counter}`) : policy.includes("connect-src 'none'")), `${at}: security policy blocks outside requests`);
+      same([...new Set(policy.match(/https?:[^\s;]+/g) || [])], [...(counter ? [counter] : []), ...(f === 'index.html' ? ['https://api.web3forms.com', 'https://web3forms.com'] : [])], `${at}: only the form service and visitor counter are allowed`); }
     const ids = [...h.matchAll(/ id="(.*?)"/g)].map((m) => m[1]);
     same(new Set(ids).size, ids.length, `${at}: unique ids`);
 
@@ -92,7 +92,7 @@ for (const dir of [plain, out]) {
     ok(!/middle and high school|questions from parents|Questions parents|Which course is it|hero-graph|rail-act/i.test(h), `${at}: no replaced wording or sections`);
     if (/middle school/i.test(h)) ok(!/middle school(?!, high school and college students)/i.test(h), `${at}: students described one way`);
     ok(h.includes('mailto:solvewithsaud@gmail.com'), `${at}: email shown`);
-    if (f === 'index.html') ok(h.includes('action="https://formsubmit.co/solvewithsaud@gmail.com" method="POST"'), `${at}: form goes to Saud's address`);
+    if (f === 'index.html') ok(h.includes('action="https://api.web3forms.com/submit" method="POST"') && h.includes(`name="access_key" value="${site.formKey}"`), `${at}: form goes to the form service`);
     same([...new Set(h.match(/[\w.+-]+@[\w-]+\.[a-z]+/g))], ['solvewithsaud@gmail.com'], `${at}: no other email`);
     ok(!/more than (10|ten)|Saud Tutoring|\bnine\b/i.test(h), `${at}: no old wording`);
     ok(h.includes('assets/img/logo.svg') && h.includes('aria-label="Solve with Saud'), `${at}: new logo and name`);
@@ -130,6 +130,7 @@ for (const dir of [plain, out]) {
   }
 }
 
+ok(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(site.formKey), 'data: the contact form has its access key');
 same(courses.map((c) => c.name), ORDER, 'data: course order');
 same(courses.map((c) => c.id), FILES, 'data: filenames');
 same([site.rate, site.minutes, site.booking], [75, 60, SERVICE], 'data: rate, length and Square addresses');

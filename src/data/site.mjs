@@ -33,8 +33,12 @@ export const site = {
   email: 'solvewithsaud@gmail.com',
   replyTime: 'I usually reply within 24 hours.',
 
-  /* The homepage form. FormSubmit (formsubmit.co) forwards each message to this address. No account. */
-  formAction: 'https://formsubmit.co/solvewithsaud@gmail.com',
+  /*
+    The homepage form. Web3Forms (web3forms.com) emails each message to the address the key was made for.
+    The key is meant to be public.
+  */
+  formAction: 'https://api.web3forms.com/submit',
+  formKey: '2d1063b5-95b0-4088-97a3-bff5ec3f165a',
 
   /* How a session happens. Confirmed by Saud on 25 December 2026. Keep it matching Square. */
   platform: 'Google Meet',
