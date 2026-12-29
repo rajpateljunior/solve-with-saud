@@ -144,10 +144,10 @@ ${kinetic('session-t', 'What a session is like, and what it costs')}
 <p class="price-book">${book('session', 'general', undefined, 'btn btn-big')}</p>
 </div>
 <ol class="path">
-<li><h3>Choose an opening in Square</h3><p>Square shows the current times and takes care of the booking and payment.</p></li>
+<li><h3>Pick a time</h3><p>You book and pay through Square, which shows my open times.</p></li>
 <li><h3>Bring one thing to work on</h3><p>A question, an assignment or a topic from class. It doesn’t have to be organized. You can email me photos of the work beforehand.</p></li>
-<li><h3>Work through it together</h3><p>We meet on ${site.platform} and both write on a shared whiteboard. The student talks, I ask questions, and we slow down where the reasoning gets unclear.</p></li>
-<li><h3>Try another one independently</h3><p>A similar problem, with the student in the lead. We finish knowing what to practice next.</p></li>
+<li><h3>Work through it together</h3><p>We meet on ${site.platform} and both write on a shared whiteboard. The student explains their thinking, I ask questions, and we slow down wherever something isn’t clicking.</p></li>
+<li><h3>Try one on your own</h3><p>The student takes the lead on a similar problem, and we finish knowing what to practice next.</p></li>
 </ol>
 </div>
 </section>
