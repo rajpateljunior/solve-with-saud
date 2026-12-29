@@ -1,0 +1,7 @@
+# Netlify checks the content, then builds and publishes the site. A failed check stops the publish.
+[build]
+  command = "node test/static.mjs && SITE_URL=https://solvewithsaud.com node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
