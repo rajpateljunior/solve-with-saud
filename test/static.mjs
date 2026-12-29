@@ -103,7 +103,7 @@ for (const dir of [plain, out]) {
     if (f !== 'privacy.html' && f !== '404.html') {
       ok(text.includes('Google Meet') && text.includes('shared online whiteboard'), `${at}: says how sessions happen`);
       ok(text.includes('up to 24 hours before the session'), `${at}: cancellation terms`);
-      ok(text.includes('within 24 hours') && text.includes('free 10-minute call'), `${at}: reply time and free call`);
+      ok(text.includes('within 24 hours') && text.includes('free 10-minute intro call on Google Meet, email solvewithsaud@gmail.com'), `${at}: reply time and free call`);
       if (f === 'index.html') ok(/assets\/img\/saud-\d+\.webp/.test(h) && !h.includes('class="trust"') && text.includes('Hi, I’m Saud, an independent math and science tutor with over 10 years of tutoring experience. I work one-on-one with middle school, high school and college students. I graduated summa cum laude from Virginia Commonwealth University with a B.S. in Chemistry, and I earned my Master of Business Administration from Ashland University.') && text.includes('One-on-one online math and science tutoring'), `${at}: photo and credentials under Meet Saud only`);
       else ok(h.includes('class="who-photo"') && !h.includes('class="trust"') && text.includes('10+ years of tutoring experience'), `${at}: photo and credentials once, by the price`);
     }

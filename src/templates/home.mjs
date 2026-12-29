@@ -79,7 +79,7 @@ export function home() {
 <div class="hero-row">
 <p class="hero-service">One-on-one online math and science tutoring</p>
 <div class="hero-act">
-<p class="actions">${book('hero', 'general', undefined, 'btn btn-big')}<a class="link" href="#contact" data-call="hero">Request a free 10-minute call</a></p>
+<p class="actions">${book('hero', 'general', undefined, 'btn btn-big')}<a class="link" href="#contact" data-call="hero">Request a free 10-minute intro call</a></p>
 </div>
 </div>
 </div>

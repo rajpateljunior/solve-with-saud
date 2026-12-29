@@ -32,8 +32,8 @@ export const basics = {
 export const photo = (cls, size) =>
   `<img class="${cls}" src="assets/img/saud-400.webp" width="${size}" height="${size}" alt="Saud, smiling, in a white button-up shirt" loading="lazy">`;
 
-/* Course pages offer the free call by email. The homepage points to its form instead. The address is written out once on every page, for anyone without an email app set up. */
-export const callLink = (placement, label = 'Email me to request a free call', cls = 'link') => `<a class="${cls}" href="mailto:${site.email}?subject=Free%2010-minute%20call" data-call="${placement}">${label}</a>`;
+/* Course pages offer the free call by email. The homepage button points to its contact section, which gives the address. The address is written out once on every page, for anyone without an email app set up. */
+export const callLink = (placement, label = 'Email me to request a free intro call', cls = 'link') => `<a class="${cls}" href="mailto:${site.email}?subject=Free%2010-minute%20call" data-call="${placement}">${label}</a>`;
 
 /* Shown only once there are real quotes in src/data/site.mjs. */
 export const reviews = (list) => list.length ? `<section class="reviews${list.length === 1 ? ' one' : ''}" aria-labelledby="reviews-t">
@@ -79,7 +79,7 @@ export const contact = () => `<section class="contact" id="contact" aria-labelle
 <div class="wrap two-col">
 <div>
 <h2 id="contact-t">Send me a message</h2>
-<p>Tell me the course and what you’d like help with, or ask for a free 10-minute call and we’ll set a time by email. ${site.replyTime}</p>
+<p>Tell me the course and what you’d like help with. For a free 10-minute intro call on Google Meet, email ${callLink('contact', site.email, 'in-text')} and we’ll set a time. ${site.replyTime}</p>
 </div>
 <form class="contact-form" action="${site.formAction}" method="POST">
 <input type="hidden" name="access_key" value="${site.formKey}">
@@ -96,7 +96,7 @@ export const contact = () => `<section class="contact" id="contact" aria-labelle
 
 /* Shown after a list of questions, for anything the list didn't answer. */
 export const ask = () =>
-  `<div class="ask"><h3>Have a question before you book?</h3><p>Email me the course and the topic, or ask for a free 10-minute call and we’ll set a time by email. ${site.replyTime}</p>${callLink('questions')}</div>`;
+  `<div class="ask"><h3>Have a question before you book?</h3><p>Email me the course and the topic. For a free 10-minute intro call on Google Meet, email ${site.email} and we’ll set a time. ${site.replyTime}</p>${callLink('questions')}</div>`;
 
 /* A heading that assembles word by word once it arrives. Plain text without motion. */
 export const kinetic = (id, words) => `<div class="kin"><h2 id="${id}" data-words>${words}</h2></div>`;
