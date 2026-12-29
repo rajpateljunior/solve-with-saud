@@ -48,7 +48,7 @@ export const courses = [
       confidence: ['Start from a ratio your child can explain, then change one number at a time', 'Each new version stays close to the last one, so there is always something familiar to stand on.', 'One ratio problem your child solved and can talk me through'],
     },
     faq: [
-      ['My child is fine until fractions show up. Where would you start?', 'With one fraction problem and a drawing. I would ask your child to show me how big the fraction is before doing anything with it. That usually tells us whether the size of the number or the steps of the rule need the attention.'],
+      ['My child is fine until fractions show up. Where would you start?', 'With one problem and a drawing. I’ll ask your child to show how big the fraction is before calculating anything. That usually shows whether the trouble is the size of the number or the steps of the rule.'],
       ['Can we go back to something the class finished weeks ago?', 'Yes. Pre-Algebra builds on itself, so an older topic is often the real reason a newer one feels hard. Bring the current work too, and we can connect them.'],
       ['Should my child use a calculator?', 'Follow whatever the class allows. I may ask for an estimate first, because knowing roughly what the answer should be makes a wrong button easy to spot.'],
     ],
@@ -90,9 +90,9 @@ export const courses = [
       confidence: ['Learn to check an answer by putting it back into the equation', 'Being able to test your own work means you don’t have to wait for someone else to say it’s right.', 'A finished homework page your child isn’t sure about'],
     },
     faq: [
-      ['My child understands it in class but gets stuck at home. What would you do?', 'I would ask your child to start a problem while I watch, without me going first. Following an example and choosing the first step are separate skills, and we can practice the second one directly.'],
-      ['What if my child’s teacher uses a different method?', 'Bring the class notes. I would work with the method your child is expected to use, and show another route only if it makes the first one clearer.'],
-      ['Can you help with word problems?', 'Yes. I would have your child name what is changing, what stays fixed and what the question wants, all in words. The equation comes after that.'],
+      ['My child understands it in class but gets stuck at home. What would you do?', 'I’ll have your child start a problem while I watch, before I show anything. Following an example and choosing the first step are different skills, and we can practice the second one directly.'],
+      ['What if my child’s teacher uses a different method?', 'Bring the class notes. I’ll use the method your child is expected to use, and show another only if it makes the first one clearer.'],
+      ['Can you help with word problems?', 'Yes. First your child says in words what is changing, what stays the same and what the question asks. Then we write the equation.'],
     ],
   },
   {
@@ -132,9 +132,9 @@ export const courses = [
       confidence: ['Explain one area problem aloud, from the shape to the formula', 'Saying where each part of the formula comes from makes it easier to rebuild when it slips.', 'An area problem your child solved and can walk through'],
     },
     faq: [
-      ['My child has never understood proofs. Can we start from the beginning?', 'Yes. I would begin with a short argument in everyday words, then write the same argument in two columns. The format is easier to learn once the reasoning is already there.'],
-      ['Does my child need to memorize every theorem?', 'Your child’s class decides what has to be known by heart. I would work on when each theorem applies and what it needs, because that is what makes a list of them usable.'],
-      ['How do online sessions work, and how do we share diagrams?', `We meet on ${site.platform} and draw on a shared online whiteboard, so we can both mark up the same figure. The student can also share their screen, or you can email me a photo of the diagram beforehand. Naming the points and sides out loud is useful practice for writing proofs too.`],
+      ['My child has never understood proofs. Can we start from the beginning?', 'Yes. We start with a short argument in everyday words, then write the same argument in two columns. The format is easier to learn once the reasoning is there.'],
+      ['Does my child need to memorize every theorem?', 'Your child’s class decides what has to be memorized. I focus on when each theorem applies and what it requires, which is what makes the list useful.'],
+      ['How do online sessions work, and how do we share diagrams?', `We meet on ${site.platform} and draw on a shared online whiteboard, so we can both mark up the same figure. The student can also share their screen, or you can email me a photo of the diagram beforehand.`],
     ],
     /* The last answer above replaces the general one about online sessions. */
     coversOnline: true,
@@ -176,9 +176,9 @@ export const courses = [
       confidence: ['Build an exponential model from a short story, one piece at a time', 'We would find the starting amount, then the growth factor, and test the model with an easy number.', 'A word problem your child skipped'],
     },
     faq: [
-      ['My child did well in Algebra I. Why is this course harder?', 'There is more to choose from. Algebra I often signals the method, while Algebra II expects students to recognize it. I would spend time on how to read a problem before solving it.'],
+      ['My child did well in Algebra I. Why is this course harder?', 'It asks for more judgment. Algebra I problems often signal which method to use, while Algebra II expects students to recognize it. We work on reading a problem before solving it.'],
       ['Can you help if Algebra I skills are the problem?', 'Yes. If factoring or fractions are getting in the way, we can work on them inside the current Algebra II problem, so your child doesn’t fall further from the class.'],
-      ['What about graphing calculators?', 'If the class uses one, have it nearby. I would ask your child to predict the shape or an approximate answer first, then use the calculator to check it.'],
+      ['What about graphing calculators?', 'If the class uses one, have it nearby. I’ll ask your child to predict the shape or a rough answer first, then check it on the calculator.'],
     ],
   },
   {
@@ -218,9 +218,9 @@ export const courses = [
       confidence: ['Predict the shape of a sine graph before plotting any points', 'We would find its middle, its height and how often it repeats, then check the prediction.', 'A graph from class your child would like to understand better'],
     },
     faq: [
-      ['Does my child have to memorize the unit circle?', 'Some classes require it, so check with the teacher. Either way, I would show your child how to rebuild it from two triangles. That gives them a way back if a value slips their mind.'],
-      ['Identities feel like guesswork to my child. Is there a method?', 'There are good first moves: rewrite in sine and cosine, look for a squared term, combine fractions. We would practice picking one on purpose and saying what we hope it does.'],
-      ['Do you help with both degrees and radians?', 'Yes. An angle in radians is the arc length divided by the radius. On the unit circle the radius is 1, so the angle and the arc length are the same number. Starting there, changing between the two is more than a conversion to remember.'],
+      ['Does my child have to memorize the unit circle?', 'Some classes require it, so check with the teacher. Either way, I’ll show your child how to rebuild it from two triangles, so a forgotten value isn’t lost for good.'],
+      ['Identities feel like guesswork to my child. Is there a method?', 'Yes. Good first moves are rewriting in sine and cosine, looking for a squared term and combining fractions. We practice choosing one on purpose and saying what we expect it to do.'],
+      ['Do you help with both degrees and radians?', 'Yes. An angle in radians is the arc length divided by the radius. On the unit circle the radius is 1, so the angle and the arc length are the same number. Starting there makes converting more than a rule to memorize.'],
     ],
   },
   {
@@ -260,9 +260,9 @@ export const courses = [
       confidence: ['Undo a function one step at a time, then check the inverse', 'Trying one number is a quick way to catch a mistake, but it isn’t proof. To be sure, we would compose the two functions in both orders and see that each gives back x on its domain.', 'One function problem your child finished and would like to check'],
     },
     faq: [
-      ['Is Precalculus tutoring only for students going on to Calculus?', 'No. The course stands on its own, and I would focus on what your child’s class is covering now. If Calculus is next, functions and algebra are good things to have settled.'],
-      ['My child gets lost in the notation. Can that be fixed?', 'It can be practiced. I would have your child read each expression aloud in plain words before working on it. f(g(3)) becomes “do g to 3, then do f to the result.”'],
-      ['Can we work on trigonometry topics from the Precalculus class?', 'Yes, if they are part of the course. Bring the class outline or current unit so we can work on the version your child is being asked to know.'],
+      ['Is Precalculus tutoring only for students going on to Calculus?', 'No. The course stands on its own, and we focus on what your child’s class is covering now. If Calculus is next, it helps to have functions and algebra settled.'],
+      ['My child gets lost in the notation. Can that be fixed?', 'Yes, with practice. Your child reads each expression aloud in plain words before working on it. For example, f(g(3)) becomes “do g to 3, then do f to the result.”'],
+      ['Can we work on trigonometry topics from the Precalculus class?', 'Yes, if they are part of the course. Bring the class outline or current unit so we match what your child is expected to know.'],
     ],
   },
   {
@@ -302,9 +302,9 @@ export const courses = [
       confidence: ['Separate the calculus from the algebra in one problem', 'Seeing which part is already solid leaves a much smaller thing to fix.', 'A marked problem where the final answer was wrong'],
     },
     faq: [
-      ['Do you tutor Calculus I for both high school and college students?', 'Yes, both. Bring the class outline or current unit, since the order and depth of topics can differ between courses.'],
-      ['Taking derivatives is fine, but the word problems aren’t. What helps?', 'I would leave the calculus for later. First we would draw the situation, name what is changing and write how the quantities are related. The derivative comes in once there is something to differentiate.'],
-      ['Is it a problem if the algebra is rusty?', 'It’s a good thing to know early. We can practice the exact algebra that a limit or derivative problem needs, at the moment it’s needed.'],
+      ['Do you tutor Calculus I for both high school and college students?', 'Yes. Bring the class outline or current unit, since courses differ in what they cover and when.'],
+      ['Taking derivatives is fine, but the word problems aren’t. What helps?', 'We start before the calculus: draw the situation, name what is changing and write how the quantities are related. The derivative comes in once there is something to differentiate.'],
+      ['Is it a problem if the algebra is rusty?', 'That’s common, and we can fix it as we go by practicing the exact algebra each limit or derivative problem needs.'],
     ],
   },
   {
@@ -345,7 +345,7 @@ export const courses = [
     },
     faq: [
       ['What is your chemistry background?', 'I graduated summa cum laude from Virginia Commonwealth University with a Bachelor of Science in Chemistry, and I have 10+ years of tutoring experience.'],
-      ['Stoichiometry has my child completely lost. Where do you begin?', 'With the balanced equation and what its numbers mean. I would ask your child to predict a simple ratio of molecules before we bring in grams. The conversions make more sense once that ratio does.'],
+      ['Stoichiometry has my child completely lost. Where do you begin?', 'With the balanced equation and what its numbers mean. Before we bring in grams, your child predicts a simple ratio of molecules. The conversions make more sense once that ratio does.'],
       ['What if the math is the hard part of chemistry?', 'Then we work on that math in context. Ratios, scientific notation and rearranging a formula are easier to practice when your child can see what each number stands for.'],
     ],
   },
@@ -386,7 +386,7 @@ export const courses = [
       confidence: ['Explain a food web in everyday words, then add the science terms', 'Starting with what your child already knows shows that the new words are names for familiar ideas.', 'An ecology page your child partly understands'],
     },
     faq: [
-      ['My child memorizes the terms and still does badly on tests. What would you change?', 'I would have your child explain how two terms are connected, not only define them. Test questions often ask what happens next or why, and that takes practice of its own.'],
+      ['My child memorizes the terms and still does badly on tests. What would you change?', 'I’ll have your child explain how two terms connect, not just define them. Test questions often ask why something happens or what happens next, and that takes its own practice.'],
       ['Can you help with lab reports?', 'I can help your child read the data, connect it to the idea being tested and organize an explanation. The writing and conclusions should stay their own.'],
       ['Your degree is in chemistry. How does that help with biology?', 'A good deal of biology is chemistry inside living things: enzymes, membranes, energy and DNA. I use that background to explain why a process works, at the level your child’s class needs.'],
     ],
@@ -428,9 +428,9 @@ export const courses = [
       confidence: ['Predict what will happen before doing any calculation', 'We would then work out the numbers and see how close the prediction came, starting with an everyday example.', 'A problem your child could describe but not solve'],
     },
     faq: [
-      ['My child knows the equations but can’t tell which one to use. What do you do?', 'I would put the equation sheet away for a few minutes. We would draw the situation, list what is known and name what is missing. That usually narrows the sheet to one or two choices.'],
-      ['Is this for physics with calculus or without it?', 'These sessions are for algebra-based physics. If the class uses calculus, email me a recent assignment before you book. I look at each request and tell you whether I can help.'],
-      ['What if the algebra is what goes wrong?', 'We can separate the two. First we agree on the physics and write the equation, then we slow down on rearranging it. Your child will see which half needs the practice.'],
+      ['My child knows the equations but can’t tell which one to use. What do you do?', 'We set the equation sheet aside for a few minutes, draw the situation, list what is known and name what is missing. That usually narrows it to one or two equations.'],
+      ['Is this for physics with calculus or without it?', 'These sessions cover algebra-based physics. If the class uses calculus, email me a recent assignment before you book, and I’ll tell you whether I can help.'],
+      ['What if the algebra is what goes wrong?', 'We can separate the two. First we agree on the physics and write the equation, then we slow down on rearranging it. That shows your child which half needs practice.'],
     ],
   },
 ];

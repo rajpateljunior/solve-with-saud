@@ -76,7 +76,7 @@ export const science = () => overview({
   ],
   faq: [
     ['What if the math is what makes science hard?', 'That’s common, and we can work on it inside the science. Units, ratios and rearranging a formula are easier to practice when your child knows what each number stands for.'],
-    ['Is Physics taught with calculus or without it?', 'Physics sessions use algebra-based physics. If the class uses calculus, email me a recent assignment before you book. I look at each one and tell you whether I can help.'],
+    ['Is Physics taught with calculus or without it?', 'Physics sessions cover algebra-based physics. If the class uses calculus, email me a recent assignment before you book, and I’ll tell you whether I can help.'],
   ],
   cross: 'Looking for a math course? See <a href="math.html">online math tutoring</a>.',
 });
@@ -91,7 +91,7 @@ export const privacy = (ctx) => ({
 <section class="legal"><div class="wrap"><div class="prose">
 <p>When you email me, send the contact form or book a session, I receive the information you give me, such as your name, contact details and schoolwork. This site also receives basic technical information, such as your IP address, browser type and the pages you view.</p>
 <p>I use this information to reply, schedule, teach, improve the site and run my business. I share it with service providers that help me do those things, including website, email, scheduling, payment and tutoring tools.</p>
-<p>A parent or guardian should book and email me for any student under 18.</p>
+<p>A parent or guardian should book for anyone under 18, and contact me for any child under 13.</p>
 <p>To see, correct or delete your information, email ${mail()}. I may need to keep some records.</p>
 <p>If this page changes, I’ll post the new version here with a new date.</p>
 <p><a class="link" href="index.html">Back to the homepage</a></p>

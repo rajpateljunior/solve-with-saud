@@ -24,8 +24,8 @@ export const faqList = (items) =>
 
 /* Practical answers every page needs, because an ad or a search can land on any of them. */
 export const basics = {
-  online: ['How do online sessions work?', `We meet on ${site.platform} and work on a shared online whiteboard, so we can both write on the same problem. The student can also share their screen, or you can email me photos of the work beforehand.`],
-  change: ['How do I cancel or change an appointment?', `${site.cancellation} Open the appointment details Square gives you when you book, and use the options there.`],
+  online: ['How do online sessions work?', `We meet on ${site.platform} and write together on a shared online whiteboard. The student can also share their screen, and you’re welcome to email me photos of the work ahead of time.`],
+  change: ['How do I cancel or change an appointment?', `${site.cancellation} Canceling by then gets you a full refund. To reschedule, use the link in your Square confirmation. To cancel, or for any change within 24 hours, email me.`],
 };
 
 /* Saud's photo, where the page introduces him. */
@@ -80,7 +80,6 @@ export const contact = () => `<section class="contact" id="contact" aria-labelle
 <div>
 <h2 id="contact-t">Send me a message</h2>
 <p>Tell me the course and what you’d like help with, or ask for a free 10-minute call and we’ll set a time by email. ${site.replyTime}</p>
-<p class="small">A parent or guardian should write for any student under 18.</p>
 </div>
 <form class="contact-form" action="${site.formAction}" method="POST">
 <input type="hidden" name="access_key" value="${site.formKey}">

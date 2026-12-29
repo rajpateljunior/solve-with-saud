@@ -57,7 +57,7 @@ export const site = {
   ],
 
   /* The date on the privacy page. Change it whenever that page's wording changes. */
-  privacyUpdated: 'December 26, 2026',
+  privacyUpdated: 'December 28, 2026',
 
   /*
     Visitor counting with GoatCounter (no cookies). Enter the code chosen at goatcounter.com:

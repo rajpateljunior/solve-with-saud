@@ -59,10 +59,10 @@ const homeFaq = [
   ['Who are the sessions for?', 'Middle school, high school and college students taking any of the ten courses on this page. I teach every session myself, one student at a time. A parent or guardian should book for anyone under 18.'],
   basics.online,
   ['What should we bring to a session?', 'One question, assignment or topic is enough. Class notes, a review sheet or a problem that went wrong are all useful. If there’s work on the page already, leave it there, even if it’s crossed out.'],
-  ['What if we don’t know where to start?', 'That’s a fine place to start. I would ask what the problem is about, what looks familiar and what doesn’t. We can go back one step at a time until we reach something you or your student can explain, then build from there.'],
-  ['Can you help with homework?', 'Yes. We can work through the assignment together, and I’ll ask the student to explain the steps as we go. The aim is being able to do the next problem alone, so I won’t simply hand over answers.'],
+  ['What if we don’t know where to start?', 'That’s completely fine. I’ll ask what the problem is about, what looks familiar and what doesn’t. Then we go back one step at a time to something the student can explain, and build from there.'],
+  ['Can you help with homework?', 'Yes. We can work through the assignment together, and I’ll ask the student to explain the steps as we go. The goal is for the student to do the next problem alone, so I don’t just hand over answers.'],
   ['Can we use a session to prepare for a test?', 'Yes. Bring the review sheet or the list of topics. We can sort out what already feels solid, work on what doesn’t, and leave time to try problems without help.'],
-  ['How does payment work?', `Each session is $${site.rate} for ${site.minutes} minutes, in every course. Square handles scheduling and payment on its own page. This website never sees your card details.`],
+  ['How does payment work?', `Each session is $${site.rate} for ${site.minutes} minutes, in every course. You pay through Square when you book. This website never sees your card details.`],
   basics.change,
 ];
 
