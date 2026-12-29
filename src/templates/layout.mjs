@@ -58,7 +58,7 @@ export const equation = (s) => `<p class="eq">${esc(s).replace(/\n/g, '<br>')}</
 const nav = (p) => {
   const to = (id) => `${p.home ? '' : 'index.html'}#${id}`;
   return [
-    [to('about'), 'About Saud'],
+    [to('about'), 'About me'],
     [to('courses'), 'Courses'],
     [to('example'), 'How I teach'],
     [to('session'), 'Session and price'],
@@ -178,7 +178,7 @@ ${ctx.counter ? `<script src="${base}assets/js/count.js?v=${version}" defer></sc
 <div class="wrap top-row">
 ${wordmark(p.home, base)}
 <nav class="nav-wide" aria-label="Main"><ul>${nav(p)}</ul></nav>
-${book('header', 'general', 'Book with Saud', 'btn btn-small')}
+${book('header', 'general', 'Book a session', 'btn btn-small')}
 <details class="menu"><summary><span class="menu-label">Menu</span></summary><nav aria-label="Menu"><ul>${nav(p)}</ul></nav></details>
 </div>
 </header>
@@ -194,7 +194,7 @@ ${p.body}
 <h2><a href="privacy.html">Your privacy</a></h2>
 </div>
 <nav aria-label="Courses"><h2>Courses</h2><ul><li><a href="math.html">Math</a></li><li><a href="science.html">Science</a></li></ul></nav>
-<div><h2>Get in touch</h2><ul><li>${book('footer', 'general', 'Book with Saud', 'foot-book')}</li><li>${mail()}</li></ul></div>
+<div><h2>Get in touch</h2><ul><li>${book('footer', 'general', 'Book a session', 'foot-book')}</li><li>${mail()}</li></ul></div>
 </div>
 </div>
 </footer>
