@@ -10,7 +10,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { site } from './src/data/site.mjs';
 import { courses } from './src/data/courses.mjs';
-import { page } from './src/templates/layout.mjs';
+import { page, publicPath } from './src/templates/layout.mjs';
 import { home } from './src/templates/home.mjs';
 import { course } from './src/templates/course.mjs';
 import { math, science, privacy, notFound } from './src/templates/other.mjs';
@@ -73,7 +73,7 @@ export function build({ out = join(root, 'dist'), siteUrl = site.siteUrl || proc
 
   writeFileSync(join(out, '.nojekyll'), '');
   if (siteUrl) {
-    const urls = pages.filter((p) => !p.noindex).map((p) => siteUrl + (p.file === 'index.html' ? '' : p.file));
+    const urls = pages.filter((p) => !p.noindex).map((p) => siteUrl + publicPath(p.file));
     writeFileSync(join(out, 'sitemap.xml'),
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
     writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);

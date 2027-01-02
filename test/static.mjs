@@ -39,7 +39,7 @@ for (const dir of [plain, out]) {
     same((h.match(/<h1[ >]/g) || []).length, 1, `${at}: one h1`);
     for (const k of ['og:title', 'og:description', 'og:image', 'og:image:alt']) ok(h.includes(`property="${k}"`), `${at}: ${k}`);
     if (f !== '404.html') {
-      const want = dir === out ? base + (f === 'index.html' ? '' : f) : `./${f === 'index.html' ? '' : f}`;
+      const want = dir === out ? base + (f === 'index.html' ? '' : f.replace('.html', '')) : `./${f === 'index.html' ? '' : f}`;
       same(/rel="canonical" href="(.*?)"/.exec(h)?.[1], want, `${at}: canonical`);
     } else ok(h.includes('noindex') && !h.includes('rel="canonical"'), `${at}: not indexed`);
     const og = /property="og:image" content="(.*?)"/.exec(h)[1].replace(base, '').split('?')[0];
@@ -165,6 +165,7 @@ build({ out: counted, siteUrl: base, goatcounter: 'example-code' });
 ok(!/purchase|conversion/i.test(js), 'script: no purchase events');
 for (const bad of ['https://a.com/?utm_source=x', 'https://a.com/#x', 'ftp://a.com']) { let threw = false; try { cleanUrl(bad); } catch { threw = true; } ok(threw, `build refuses public address ${bad}`); }
 same((readFileSync(join(out, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length, 14, 'sitemap: 14 pages');
+ok(!/\.html/.test(readFileSync(join(out, 'sitemap.xml'), 'utf8')), 'sitemap: short addresses');
 
 /* ---------- The arithmetic in the worked examples, recomputed ---------- */
 const near = (a, b) => Math.abs(a - b) < 1e-9;

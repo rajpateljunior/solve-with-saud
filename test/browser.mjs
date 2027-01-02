@@ -268,7 +268,7 @@ section('Campaign codes, page views and privacy signals', async () => {
   let s = await open();
   await s.go('chemistry', all);
   same(s.log.events, [{ type: 'landing_page_view', detail: { page: 'chemistry' } }], 'tagged visit: one page view with only the page name');
-  same(await s.page.getAttribute('link[rel=canonical]', 'href'), 'https://example.org/saud-tutoring/chemistry.html', 'canonical has no campaign codes');
+  same(await s.page.getAttribute('link[rel=canonical]', 'href'), 'https://example.org/saud-tutoring/chemistry', 'canonical has no campaign codes');
   await s.page.click('.chips a:has-text("Biology")'); await s.page.waitForURL('**/biology.html**'); same(params(s.page.url()), good, 'all ten codes carried to another course');
   await s.page.click('.crumb a'); await s.page.waitForURL('**/index.html**'); same(params(s.page.url()), good, 'carried to the homepage'); same(new URL(s.page.url()).hash, '#courses', 'anchor kept');
   await s.page.selectOption('#g-course', 'geometry'); await s.page.selectOption('#g-goal', 'test');

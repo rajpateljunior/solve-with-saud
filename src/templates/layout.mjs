@@ -101,6 +101,9 @@ export const ask = () =>
 /* A heading that assembles word by word once it arrives. Plain text without motion. */
 export const kinetic = (id, words) => `<div class="kin"><h2 id="${id}" data-words>${words}</h2></div>`;
 
+/* The public address of a page, after the domain: '' for the homepage, 'math' for math.html. The host serves both forms. */
+export const publicPath = (file) => (file === 'index.html' ? '' : file.replace(/\.html$/, ''));
+
 /* The same facts the page states, in the form search engines read. */
 function facts(ctx, p) {
   const at = (f) => (ctx.siteUrl ? { url: ctx.siteUrl + f } : {});
@@ -109,12 +112,12 @@ function facts(ctx, p) {
   const list = [p.home ? { ...business, '@type': ['Organization', 'EducationalOrganization'] } : null];
   if (p.landing) {
     list.push({
-      '@type': 'Service', name: p.service || site.service, serviceType: 'Online tutoring', description: p.description, provider: business, ...at(p.home ? '' : p.file),
+      '@type': 'Service', name: p.service || site.service, serviceType: 'Online tutoring', description: p.description, provider: business, ...at(publicPath(p.file)),
       offers: { '@type': 'Offer', price: String(site.rate), priceCurrency: 'USD', description: `One ${site.minutes}-minute session` },
     });
   }
   if (!p.home) {
-    const trail = [['Home', ''], [p.service || 'Privacy', p.file]];
+    const trail = [['Home', ''], [p.service || 'Privacy', publicPath(p.file)]];
     if (ctx.siteUrl) list.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([name, f], i) => ({ '@type': 'ListItem', position: i + 1, name, item: ctx.siteUrl + f })) });
   }
   return { '@context': 'https://schema.org', '@graph': list.filter(Boolean) };
@@ -124,7 +127,7 @@ export function page(ctx, p) {
   const { siteUrl, version, ads } = ctx;
   const path = p.file === 'index.html' ? '' : p.file;
   /* With no public address set, addresses stay relative to the page. */
-  const canonical = siteUrl ? siteUrl + path : `./${path}`;
+  const canonical = siteUrl ? siteUrl + publicPath(p.file) : `./${path}`;
   const image = `${siteUrl || ''}assets/og/${p.og || 'home'}.png?v=2`; // Raise v when the pictures are redrawn, so messaging apps fetch them again.
   const base = p.absolute ? new URL(siteUrl || 'http://localhost/').pathname : '';
   const hosts = ads.enabled ? ' ' + ads.allowedHosts.join(' ') : '';
